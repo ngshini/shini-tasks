@@ -409,3 +409,11 @@ tiếp. Các quyết định dưới đây ĐANG HIỆU LỰC trừ khi ghi "đ�
   VUÔNG bo góc 4px (button.subchk — ghi đè border-radius ở đuôi cả hai
   theme). Trước đây cả hai đều tròn, chỉ khác cỡ 16/13px nên nhìn như
   một. Đã deploy Linux + chụp kiểm chứng theme sáng, chưa release.
+- 2026-12-16 (Sinh duyệt đổi UI): sau 3 vòng mockup (tổng hợp Dribbble
+  -> CrewD -> Planify), Sinh chốt khung TỐI GIẢN kiểu Planify: "bên tôi
+  còn nhiều chữ không cần thiết". Sidebar 4 ô màu (Sắp tới/Hôm nay/Quá
+  hạn/Đã xong) + dự án vòng màu; chọn dạng List hoặc Cột bằng nút
+  chuyển dạng (nhớ lựa chọn); việc con hiện đầy đủ + tick tại chỗ cả
+  hai dạng; nút ＋ tròn nổi; Lịch/Sơ đồ/Thống kê + công cụ vào nút menu
+  ☰ thanh bên. Ô tick việc lớn vuông bo góc to hơn ô việc con (theo
+  mockup đã duyệt, thay quy ước tròn/vuông 19/11). Spec FR-029.

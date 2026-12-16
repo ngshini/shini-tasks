@@ -603,6 +603,112 @@ dropdown:focus-visible, spinbutton:focus-visible, textview:focus-visible {
 /* Việc con = ô VUÔNG bo góc, việc lớn giữ ô TRÒN — phân biệt ngay trên
    thẻ (Sinh, 2026-11-19; trước đây cả hai đều tròn, chỉ khác cỡ) */
 button.subchk { border-radius: 4px; }
+/* ===== KHUNG PLANIFY v1.7 (Sinh duyệt 2026-12-16) — tối giản chữ =====
+   Ghi đè toàn bộ lớp vỏ: nền, sidebar ô màu, nút chuyển List/Cột,
+   dòng list một dòng, thẻ cột gọn, nút ＋ tròn nổi. Mọi bề mặt ghim
+   màu tường minh (theme Sweet của máy Sinh không lọt vào). */
+window { background: #1F1F1F; color: #EDEDED; }
+headerbar { background: #262626; color: #EDEDED; box-shadow: none; border-bottom: 1px solid #333333; }
+.sidebar { background: #262626; border-right: none; }
+.sbicons button { background: transparent; border: none; box-shadow: none; color: #CFCFCF;
+  font-size: 17px; padding: 4px 8px; border-radius: 9px; }
+.sbicons button:hover { background: #333333; }
+button.tile { border: none; box-shadow: none; border-radius: 13px; padding: 12px 14px; }
+button.tile label { color: inherit; }
+.tile-ic { font-size: 17px; }
+.tile-lab { font-size: 15px; font-weight: 600; }
+.tile-num { font-size: 14px; font-weight: 600; }
+button.tile-blue { background: rgba(59,130,246,.16); color: #60A5FA; }
+button.tile-green { background: rgba(34,197,94,.13); color: #4ADE80; }
+button.tile-purple { background: rgba(168,85,247,.15); color: #C084FC; }
+button.tile-amber { background: rgba(245,158,11,.13); color: #FBBF24; }
+button.tile-blue.tile-on { box-shadow: inset 0 0 0 2px #3B82F6; }
+button.tile-green.tile-on { box-shadow: inset 0 0 0 2px #22C55E; }
+button.tile-purple.tile-on { box-shadow: inset 0 0 0 2px #A855F7; }
+button.tile-amber.tile-on { box-shadow: inset 0 0 0 2px #F59E0B; }
+.sb-h { font-size: 15px; font-weight: 700; letter-spacing: 0; color: #EDEDED; margin-top: 18px; }
+button.colrow { background: transparent; border: none; box-shadow: none; border-radius: 10px; padding: 7px 8px; }
+button.colrow:hover { background: #303030; }
+button.colrow-on { background: #333333; }
+.smartlab { color: #EDEDED; font-size: 15px; }
+.smartnum { color: #9A9A9A; font-size: 13.5px; }
+button.sb2row { background: transparent; border: none; box-shadow: none; border-radius: 10px;
+  padding: 7px 8px; color: #EDEDED; }
+button.sb2row:hover { background: #303030; }
+button.sb2row-on { background: #333333; }
+.sb-note { color: #8A8A8A; font-size: 12px; }
+searchentry.sb2search, entry.sb2search { background: #1F1F1F; color: #EDEDED; border: 1px solid #383838;
+  border-radius: 10px; padding: 6px 10px; }
+.footicon button { background: transparent; border: none; box-shadow: none; color: #9A9A9A;
+  font-size: 17px; padding: 5px 9px; border-radius: 9px; }
+.footicon button:hover { background: #333333; color: #EDEDED; }
+.vh-title { font-size: 21px; font-weight: 700; color: #EDEDED; }
+.vh-sub { font-size: 14px; color: #9A9A9A; }
+.viewswitch { background: #2A2A2A; border-radius: 11px; padding: 4px; }
+button.vsbtn { background: transparent; border: none; box-shadow: none; color: #9A9A9A;
+  font-size: 14px; font-weight: 600; padding: 6px 18px; border-radius: 8px; }
+button.vsbtn:hover { color: #EDEDED; }
+button.vsbtn-on { background: #3D3D3D; color: #FFFFFF; }
+entry.quickentry { background: #262626; color: #EDEDED; border: 1px dashed #404040;
+  border-radius: 11px; padding: 8px 12px; }
+.preview { color: #9A9A9A; font-size: 12.5px; }
+.col { background: transparent; border: none; box-shadow: none; }
+.colhead { padding: 4px 2px 10px; border-bottom: 1px solid #383838; }
+.colname { font-size: 15px; font-weight: 700; letter-spacing: 0; color: #EDEDED; }
+.colcnt { background: transparent; color: #9A9A9A; font-size: 13.5px; font-weight: 500; padding: 0; }
+.card { background: #282828; border: none; border-radius: 13px; padding: 13px 14px;
+  box-shadow: none; }
+.card:hover { background: #2E2E2E; }
+.card.sel { box-shadow: inset 0 0 0 2px #2B7FFF; }
+.card.done { opacity: .62; }
+.cardtitle { font-size: 15.5px; font-weight: 600; color: #EDEDED; }
+button.chk { min-width: 20px; min-height: 20px; border-radius: 6px; border: 2px solid #555555;
+  background: transparent; color: #FFFFFF; font-size: 12px; padding: 0; }
+button.chk:hover { border-color: #22C55E; }
+button.chk.on { background: #22C55E; border-color: #22C55E; }
+button.subchk { min-width: 16px; min-height: 16px; border-radius: 5px; border: 1.8px solid #555555;
+  background: transparent; color: #FFFFFF; font-size: 10.5px; padding: 0; }
+button.subchk:hover { border-color: #22C55E; }
+button.subchk.on { background: #22C55E; border-color: #22C55E; }
+.subtask { color: #C9C9C9; font-size: 14px; }
+.subtask-done { color: #7A7A7A; font-size: 14px; }
+.chiprow { margin-top: 2px; }
+.dchip { font-size: 12.5px; font-weight: 700; border-radius: 7px; padding: 2px 9px; }
+.dchip-due { color: #F87171; background: rgba(239,68,68,.15); }
+.dchip-today { color: #F87171; background: rgba(239,68,68,.15); }
+.dchip-soon { color: #FBBF24; background: rgba(245,158,11,.14); }
+.dchip-imp { color: #60A5FA; background: rgba(59,130,246,.15); }
+.dchip-urg { color: #FB923C; background: rgba(249,115,22,.15); }
+.dchip-doing { color: #2DD4BF; background: rgba(45,212,191,.13); }
+.dchip-mut { color: #9A9A9A; background: #333333; }
+.lrow { padding: 9px 6px; border-radius: 10px; }
+.lrow:hover { background: #262626; }
+.lrow.sel { background: #262626; box-shadow: inset 0 0 0 2px #2B7FFF; }
+.lhead { font-size: 18px; font-weight: 700; letter-spacing: 0; color: #EDEDED;
+  margin-top: 26px; padding-bottom: 9px; border-bottom: 1px solid #383838; }
+.lcolname { color: #9A9A9A; font-size: 13.5px; }
+.srow { padding: 5px 6px 5px 47px; }
+button.fab { background: #2B7FFF; color: #FFFFFF; border: none; border-radius: 999px;
+  min-width: 62px; min-height: 62px; font-size: 30px; font-weight: 300;
+  box-shadow: 0 10px 26px rgba(43,127,255,.45); padding: 0; }
+button.fab:hover { background: #4A90FF; }
+.coladd entry { background: transparent; color: #EDEDED; border: 1.5px dashed #404040;
+  border-radius: 11px; padding: 8px 11px; }
+.empty { color: #8A8A8A; font-size: 13.5px; }
+.today-h { font-size: 18px; font-weight: 700; color: #EDEDED; }
+.today-cnt { color: #9A9A9A; font-size: 14px; }
+button.dlgbtn, menubutton.dlgbtn > button { background: #2A2A2A; color: #EDEDED; border: 1px solid #3A3A3A;
+  border-radius: 10px; box-shadow: none; padding: 6px 14px; font-size: 14px; }
+button.dlgbtn:hover, menubutton.dlgbtn > button:hover { background: #333333; }
+button.suggested-action { background: #2B7FFF; color: #FFFFFF; border: none; border-radius: 10px;
+  box-shadow: none; padding: 6px 16px; font-weight: 600; }
+button.suggested-action:hover { background: #4A90FF; }
+button.projmenu, menubutton.projmenu > button, button.menubtn, menubutton.menubtn > button, button.mini { background: transparent; border: none; box-shadow: none;
+  color: #9A9A9A; padding: 2px 7px; border-radius: 8px; }
+button.projmenu:hover, menubutton.projmenu > button:hover, button.menubtn:hover, menubutton.menubtn > button:hover, button.mini:hover { background: #383838; color: #EDEDED; }
+headerbar button.hdrbtn { background: transparent; border: none; box-shadow: none; color: #EDEDED;
+  border-radius: 9px; padding: 5px 10px; }
+headerbar button.hdrbtn:hover { background: #333333; }
 """
 
 LIGHT_CSS = """
@@ -849,6 +955,109 @@ dropdown:focus-visible, spinbutton:focus-visible, textview:focus-visible {
 /* Việc con = ô VUÔNG bo góc, việc lớn giữ ô TRÒN — phân biệt ngay trên
    thẻ (Sinh, 2026-11-19; trước đây cả hai đều tròn, chỉ khác cỡ) */
 button.subchk { border-radius: 4px; }
+/* ===== KHUNG PLANIFY v1.7 (Sinh duyệt 2026-12-16) — bản SÁNG ===== */
+window { background: #FFFFFF; color: #1A1A1A; }
+headerbar { background: #F2F2F2; color: #1A1A1A; box-shadow: none; border-bottom: 1px solid #E2E2E2; }
+.sidebar { background: #F2F2F2; border-right: none; }
+.sbicons button { background: transparent; border: none; box-shadow: none; color: #444444;
+  font-size: 17px; padding: 4px 8px; border-radius: 9px; }
+.sbicons button:hover { background: #E4E4E4; }
+button.tile { border: none; box-shadow: none; border-radius: 13px; padding: 12px 14px; }
+button.tile label { color: inherit; }
+.tile-ic { font-size: 17px; }
+.tile-lab { font-size: 15px; font-weight: 600; }
+.tile-num { font-size: 14px; font-weight: 600; }
+button.tile-blue { background: rgba(59,130,246,.13); color: #2563EB; }
+button.tile-green { background: rgba(34,197,94,.13); color: #16A34A; }
+button.tile-purple { background: rgba(168,85,247,.13); color: #9333EA; }
+button.tile-amber { background: rgba(245,158,11,.15); color: #B45309; }
+button.tile-blue.tile-on { box-shadow: inset 0 0 0 2px #3B82F6; }
+button.tile-green.tile-on { box-shadow: inset 0 0 0 2px #22C55E; }
+button.tile-purple.tile-on { box-shadow: inset 0 0 0 2px #A855F7; }
+button.tile-amber.tile-on { box-shadow: inset 0 0 0 2px #F59E0B; }
+.sb-h { font-size: 15px; font-weight: 700; letter-spacing: 0; color: #1A1A1A; margin-top: 18px; }
+button.colrow { background: transparent; border: none; box-shadow: none; border-radius: 10px; padding: 7px 8px; }
+button.colrow:hover { background: #E8E8E8; }
+button.colrow-on { background: #E2E2E2; }
+.smartlab { color: #1A1A1A; font-size: 15px; }
+.smartnum { color: #737373; font-size: 13.5px; }
+button.sb2row { background: transparent; border: none; box-shadow: none; border-radius: 10px;
+  padding: 7px 8px; color: #1A1A1A; }
+button.sb2row:hover { background: #E8E8E8; }
+button.sb2row-on { background: #E2E2E2; }
+.sb-note { color: #737373; font-size: 12px; }
+searchentry.sb2search, entry.sb2search { background: #FFFFFF; color: #1A1A1A; border: 1px solid #D9D9D9;
+  border-radius: 10px; padding: 6px 10px; }
+.footicon button { background: transparent; border: none; box-shadow: none; color: #737373;
+  font-size: 17px; padding: 5px 9px; border-radius: 9px; }
+.footicon button:hover { background: #E4E4E4; color: #1A1A1A; }
+.vh-title { font-size: 21px; font-weight: 700; color: #1A1A1A; }
+.vh-sub { font-size: 14px; color: #737373; }
+.viewswitch { background: #EEEEEE; border-radius: 11px; padding: 4px; }
+button.vsbtn { background: transparent; border: none; box-shadow: none; color: #737373;
+  font-size: 14px; font-weight: 600; padding: 6px 18px; border-radius: 8px; }
+button.vsbtn:hover { color: #1A1A1A; }
+button.vsbtn-on { background: #FFFFFF; color: #1A1A1A; box-shadow: 0 1px 4px rgba(0,0,0,.14); }
+entry.quickentry { background: #F7F7F7; color: #1A1A1A; border: 1px dashed #CCCCCC;
+  border-radius: 11px; padding: 8px 12px; }
+.preview { color: #737373; font-size: 12.5px; }
+.col { background: transparent; border: none; box-shadow: none; }
+.colhead { padding: 4px 2px 10px; border-bottom: 1px solid #E2E2E2; }
+.colname { font-size: 15px; font-weight: 700; letter-spacing: 0; color: #1A1A1A; }
+.colcnt { background: transparent; color: #737373; font-size: 13.5px; font-weight: 500; padding: 0; }
+.card { background: #F4F4F5; border: none; border-radius: 13px; padding: 13px 14px;
+  box-shadow: none; }
+.card:hover { background: #ECECEE; }
+.card.sel { box-shadow: inset 0 0 0 2px #2B7FFF; }
+.card.done { opacity: .62; }
+.cardtitle { font-size: 15.5px; font-weight: 600; color: #1A1A1A; }
+button.chk { min-width: 20px; min-height: 20px; border-radius: 6px; border: 2px solid #B5B5B5;
+  background: transparent; color: #FFFFFF; font-size: 12px; padding: 0; }
+button.chk:hover { border-color: #16A34A; }
+button.chk.on { background: #22C55E; border-color: #22C55E; }
+button.subchk { min-width: 16px; min-height: 16px; border-radius: 5px; border: 1.8px solid #B5B5B5;
+  background: transparent; color: #FFFFFF; font-size: 10.5px; padding: 0; }
+button.subchk:hover { border-color: #16A34A; }
+button.subchk.on { background: #22C55E; border-color: #22C55E; }
+.subtask { color: #404040; font-size: 14px; }
+.subtask-done { color: #9A9A9A; font-size: 14px; }
+.chiprow { margin-top: 2px; }
+.dchip { font-size: 12.5px; font-weight: 700; border-radius: 7px; padding: 2px 9px; }
+.dchip-due { color: #DC2626; background: rgba(239,68,68,.12); }
+.dchip-today { color: #DC2626; background: rgba(239,68,68,.12); }
+.dchip-soon { color: #B45309; background: rgba(245,158,11,.16); }
+.dchip-imp { color: #2563EB; background: rgba(59,130,246,.12); }
+.dchip-urg { color: #EA580C; background: rgba(249,115,22,.13); }
+.dchip-doing { color: #0F766E; background: rgba(45,212,191,.16); }
+.dchip-mut { color: #737373; background: #E8E8E8; }
+.lrow { padding: 9px 6px; border-radius: 10px; }
+.lrow:hover { background: #F4F4F5; }
+.lrow.sel { background: #F4F4F5; box-shadow: inset 0 0 0 2px #2B7FFF; }
+.lhead { font-size: 18px; font-weight: 700; letter-spacing: 0; color: #1A1A1A;
+  margin-top: 26px; padding-bottom: 9px; border-bottom: 1px solid #E2E2E2; }
+.lcolname { color: #737373; font-size: 13.5px; }
+.srow { padding: 5px 6px 5px 47px; }
+button.fab { background: #2B7FFF; color: #FFFFFF; border: none; border-radius: 999px;
+  min-width: 62px; min-height: 62px; font-size: 30px; font-weight: 300;
+  box-shadow: 0 10px 26px rgba(43,127,255,.40); padding: 0; }
+button.fab:hover { background: #4A90FF; }
+.coladd entry { background: transparent; color: #1A1A1A; border: 1.5px dashed #CCCCCC;
+  border-radius: 11px; padding: 8px 11px; }
+.empty { color: #737373; font-size: 13.5px; }
+.today-h { font-size: 18px; font-weight: 700; color: #1A1A1A; }
+.today-cnt { color: #737373; font-size: 14px; }
+button.dlgbtn, menubutton.dlgbtn > button { background: #F2F2F2; color: #1A1A1A; border: 1px solid #D9D9D9;
+  border-radius: 10px; box-shadow: none; padding: 6px 14px; font-size: 14px; }
+button.dlgbtn:hover, menubutton.dlgbtn > button:hover { background: #E8E8E8; }
+button.suggested-action { background: #2B7FFF; color: #FFFFFF; border: none; border-radius: 10px;
+  box-shadow: none; padding: 6px 16px; font-weight: 600; }
+button.suggested-action:hover { background: #4A90FF; }
+button.projmenu, menubutton.projmenu > button, button.menubtn, menubutton.menubtn > button, button.mini { background: transparent; border: none; box-shadow: none;
+  color: #737373; padding: 2px 7px; border-radius: 8px; }
+button.projmenu:hover, menubutton.projmenu > button:hover, button.menubtn:hover, menubutton.menubtn > button:hover, button.mini:hover { background: #E2E2E2; color: #1A1A1A; }
+headerbar button.hdrbtn { background: transparent; border: none; box-shadow: none; color: #1A1A1A;
+  border-radius: 9px; padding: 5px 10px; }
+headerbar button.hdrbtn:hover { background: #E4E4E4; }
 """
 
 def api(method, path, body=None, _retry=True):
@@ -3245,10 +3454,13 @@ class MainWindow(Adw.ApplicationWindow):
         self.f_overdue = False
         self.f_date = None
         self.sort_mode = 0
-        self.smart = "all"                # mục Thông minh đang chọn (sidebar kiểu Reminders)
+        # Khung Planify (2026-12-16): lần đầu mở bản mới -> mặt tiền là
+        # Hôm nay + dạng List như mockup đã duyệt; sau đó nhớ dạng hiển thị
+        # (List/Cột) và mục thông minh người dùng chọn lần cuối.
+        self.smart = SETTINGS.get("smart", "today")
         self.focus_col = None             # id cột đang tập trung ở sidebar (None = tất cả)
         self._parse_src = 0
-        self.view_mode = "board"          # "board" = bảng cột như cũ · "calendar" = lưới lịch
+        self.view_mode = SETTINGS.get("layout", "list")   # "list" | "board" | "calendar" | ...
         self.cal_offset = 0               # số tuần lệch so với tuần này (chế độ Tuần)
         self.cal_month_off = 0            # số tháng lệch so với tháng này (chế độ Tháng)
         self.cal_gran = "week"            # "week" | "day" | "month"
@@ -3266,8 +3478,8 @@ class MainWindow(Adw.ApplicationWindow):
         self.theme_btn.set_tooltip_text("Chuyển chế độ Sáng / Tối")
         self.theme_btn.connect("clicked", self._toggle_theme)
         self._theme_btn_label()
-        b_new = Gtk.Button(label="＋ Việc mới"); b_new.add_css_class("suggested-action")
-        b_new.connect("clicked", lambda *_: self.new_task())
+        # Nút ＋ Việc mới trên headerbar ĐÃ BỎ (khung Planify 2026-12-16):
+        # nút ＋ tròn nổi góc dưới phải (FAB) thay vai trò tạo việc mới.
         b_cap = Gtk.Button(label="⚡ Bắt việc nhanh"); b_cap.add_css_class("hdrbtn")
         b_cap.set_tooltip_text("Mở cửa sổ bắt việc siêu nhanh — dán bất cứ đoạn chữ nào vào là thành việc (Alt+E từ mọi app)")
         b_cap.connect("clicked", lambda *_: spawn_capture())
@@ -3282,13 +3494,13 @@ class MainWindow(Adw.ApplicationWindow):
         self.conn_lbl = Gtk.Label(label="⚠ Mất kết nối engine — đang tự nối lại…")
         self.conn_lbl.add_css_class("overdue"); self.conn_lbl.set_visible(False)
         hb.pack_start(b_side); hb.pack_start(self.theme_btn)
-        hb.pack_end(b_new); hb.pack_end(b_cap); hb.pack_end(self.upd_btn); hb.pack_end(self.conn_lbl)
+        hb.pack_end(b_cap); hb.pack_end(self.upd_btn); hb.pack_end(self.conn_lbl)
         root.append(hb)
 
         body = Gtk.Paned.new(Gtk.Orientation.HORIZONTAL)
         body.set_vexpand(True)
         body.set_resize_start_child(False); body.set_shrink_start_child(False)
-        body.set_position(242)
+        body.set_position(332)
         if not SETTINGS.get("sb_tidy_v1"):
             # Dọn sidebar theo template Todoist (2026-11-16): lịch tháng gập sẵn
             # từ nay — chỉ chạy 1 lần, sau đó tôn trọng lựa chọn của người dùng
@@ -3309,13 +3521,27 @@ class MainWindow(Adw.ApplicationWindow):
         # góc phải — thay thanh công cụ cũ hơn chục nút bấm. Thêm nhanh nằm
         # ngay dưới tab, luôn thấy được cách app hiểu câu gõ tắt.
         vh = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        vh.set_margin_top(12); vh.set_margin_start(14); vh.set_margin_end(14)
+        vh.set_margin_top(18); vh.set_margin_start(30); vh.set_margin_end(30)
         r1 = Gtk.Box(spacing=10)
         self.vh_dot = Gtk.Box(); self.vh_dot.set_size_request(11, 11); self.vh_dot.set_valign(Gtk.Align.CENTER)
         r1.append(self.vh_dot)
         self.vh_title = Gtk.Label(label="", xalign=0); self.vh_title.add_css_class("vh-title")
         r1.append(self.vh_title)
+        self.vh_sub = Gtk.Label(label="", xalign=0); self.vh_sub.add_css_class("vh-sub")
+        self.vh_sub.set_valign(Gtk.Align.CENTER)
+        r1.append(self.vh_sub)
         spx = Gtk.Box(); spx.set_hexpand(True); r1.append(spx)
+        # Nút chuyển dạng List / Cột (khung Planify 2026-12-16) — thay hàng
+        # tab cũ; Lịch/Sơ đồ/Thống kê chuyển vào nút menu ☰ ở thanh bên.
+        vs = Gtk.Box(spacing=0); vs.add_css_class("viewswitch")
+        self.vs_list = Gtk.Button(label="☰ List"); self.vs_list.add_css_class("vsbtn")
+        self.vs_list.set_tooltip_text("Dạng danh sách — mỗi việc một dòng, việc con thụt lề dưới")
+        self.vs_list.connect("clicked", lambda *_: self._set_view("list"))
+        self.vs_col = Gtk.Button(label="▦ Cột"); self.vs_col.add_css_class("vsbtn")
+        self.vs_col.set_tooltip_text("Dạng cột kanban — kéo thả thẻ giữa các cột")
+        self.vs_col.connect("clicked", lambda *_: self._set_view("board"))
+        vs.append(self.vs_list); vs.append(self.vs_col)
+        r1.append(vs)
         self.flt_btn = Gtk.MenuButton(label="⧩ Lọc"); self.flt_btn.add_css_class("dlgbtn")
         self.flt_btn.set_tooltip_text("Lọc theo nhãn · sắp xếp · chỉ quá hạn")
         fpop = Gtk.Popover()
@@ -3376,7 +3602,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.btn_stats.connect("toggled", lambda b: self._set_view("stats") if b.get_active() else None)
         for _b in (self.btn_board, self.btn_list, self.btn_cal, self.btn_today,
                    self.btn_map, self.btn_stats): tabs.append(_b)
-        vh.append(tabs)
+        # Hàng tab KHÔNG còn gắn vào giao diện (khung Planify 2026-12-16):
+        # các nút vẫn tồn tại để _set_view đồng bộ trạng thái và hook chụp
+        # kiểm chứng SHINI_TASKS_VIEW hoạt động như cũ.
         qrow = Gtk.Box(spacing=8)
         self.quick = Gtk.Entry(placeholder_text="Thêm nhanh…")
         self.quick.add_css_class("quickentry"); self.quick.set_hexpand(True)
@@ -3401,7 +3629,7 @@ class MainWindow(Adw.ApplicationWindow):
         # giãn hết chiều ngang khung nhìn, các cột (hexpand) chia đều phần dư; thêm nhiều
         # cột thì mỗi cột tự hẹp lại tới min 205px rồi mới cuộn ngang.
         self.board.set_hexpand(True)
-        self.board.set_margin_start(14); self.board.set_margin_end(14); self.board.set_margin_bottom(14)
+        self.board.set_margin_start(30); self.board.set_margin_end(30); self.board.set_margin_bottom(90)
         scroll.set_child(self.board)
         # Thanh báo TẬP TRUNG CỘT — chỉ hiện khi đang focus đúng 1 cột.
         # Trước đây bấm tên cột ở sidebar là bảng thu về 1 cột mà chỉ có một
@@ -3473,13 +3701,13 @@ class MainWindow(Adw.ApplicationWindow):
         stats_scroll.set_child(stats_outer)
         # Trang DANH SÁCH (v1.5.0): cùng dữ liệu với Bảng, trình bày phẳng
         list_scroll = Gtk.ScrolledWindow(); list_scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        list_outer = Gtk.Box(); list_outer.set_halign(Gtk.Align.CENTER)
-        self.list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        self.list_box.set_size_request(880, -1)
-        self.list_box.set_margin_top(2); self.list_box.set_margin_bottom(16)
-        self.list_box.set_margin_start(14); self.list_box.set_margin_end(14)
-        list_outer.append(self.list_box)
-        list_scroll.set_child(list_outer)
+        # Dạng List kiểu Planify: giãn hết chiều ngang, lề rộng hai bên,
+        # mỗi việc một dòng (không còn cột giữa 880px của khung cũ).
+        self.list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        self.list_box.set_hexpand(True)
+        self.list_box.set_margin_top(2); self.list_box.set_margin_bottom(90)
+        self.list_box.set_margin_start(44); self.list_box.set_margin_end(44)
+        list_scroll.set_child(self.list_box)
         self.stack = Gtk.Stack()
         self.stack.set_vexpand(True); self.stack.set_margin_top(12)
         self.stack.add_named(board_page, "board")
@@ -3538,7 +3766,28 @@ class MainWindow(Adw.ApplicationWindow):
                 self.cal_gran = "month"
                 self.gran_week.set_active(False); self.gran_week.remove_css_class("viewbtn-on")
                 self.gran_month.set_active(True); self.gran_month.add_css_class("viewbtn-on")
-        main.append(self.stack)
+        elif self.view_mode in ("list", "board"):
+            # Áp dạng hiển thị đã nhớ (List/Cột) ngay từ đầu
+            self.stack.set_visible_child_name(self.view_mode)
+            self.btn_board.set_active(self.view_mode == "board")
+            (self.btn_board.add_css_class if self.view_mode == "board"
+             else self.btn_board.remove_css_class)("viewtab-on")
+            self.btn_list.set_active(self.view_mode == "list")
+            (self.btn_list.add_css_class if self.view_mode == "list"
+             else self.btn_list.remove_css_class)("viewtab-on")
+        # Nút ＋ tròn nổi (FAB, khung Planify 2026-12-16) — tạo việc mới
+        # từ mọi màn hình, thay nút ＋ Việc mới trên headerbar cũ.
+        self.fab = Gtk.Button(label="＋"); self.fab.add_css_class("fab")
+        self.fab.set_halign(Gtk.Align.END); self.fab.set_valign(Gtk.Align.END)
+        self.fab.set_margin_end(34); self.fab.set_margin_bottom(30)
+        self.fab.set_tooltip_text("Việc mới (Ctrl+N)")
+        self.fab.connect("clicked", lambda *_: self.new_task())
+        stack_overlay = Gtk.Overlay()
+        stack_overlay.set_child(self.stack)
+        stack_overlay.add_overlay(self.fab)
+        stack_overlay.set_measure_overlay(self.fab, False)
+        stack_overlay.set_vexpand(True)
+        main.append(stack_overlay)
         body.set_end_child(main)
         # Panel chi tiết BÊN PHẢI (v1.5.0) — ẩn cho tới khi chọn một việc
         self.selected_id = None
@@ -3648,10 +3897,19 @@ class MainWindow(Adw.ApplicationWindow):
                   ("upcoming", "🗓", "#A78BFA", "Sắp tới"), ("overdue", "⚠", "#F87171", "Quá hạn"),
                   ("done", "✓", "#34D399", "Đã xong"))
 
+    def _sync_viewswitch(self):
+        if not hasattr(self, "vs_list"): return
+        (self.vs_list.add_css_class if self.view_mode == "list"
+         else self.vs_list.remove_css_class)("vsbtn-on")
+        (self.vs_col.add_css_class if self.view_mode == "board"
+         else self.vs_col.remove_css_class)("vsbtn-on")
+
     def _set_smart(self, key):
         self.smart = key
+        SETTINGS["smart"] = key; save_settings(SETTINGS)
         if key in ("all", "done"): self.focus_col = None
-        if self.view_mode not in ("board", "list"): self._set_view("board")
+        if self.view_mode not in ("board", "list"):
+            self._set_view(SETTINGS.get("layout", "list"))
         self._last_hash = ""
         self.refresh()
 
@@ -3692,21 +3950,17 @@ class MainWindow(Adw.ApplicationWindow):
             nd = sum(1 for t in self.all_tasks if t["status"] == "done" and t.get("project_id") == p["id"])
             b = Gtk.Button(); b.add_css_class("colrow")
             if self.cur_project == p["id"]: b.add_css_class("colrow-on")
-            row = Gtk.Box(spacing=9)
-            dot = Gtk.Box(); dot.add_css_class("cdot2-x")
-            dot.set_size_request(10, 10); dot.set_valign(Gtk.Align.CENTER)
+            row = Gtk.Box(spacing=11)
+            # Vòng màu rỗng kiểu Planify (thay chấm đặc + vòng tiến độ cũ)
+            dot = Gtk.Box(); dot.add_css_class("pring-x")
+            dot.set_size_request(17, 17); dot.set_valign(Gtk.Align.CENTER)
             prov = Gtk.CssProvider()
-            css_load(prov, f".cdot2-x {{ background: {p.get('color') or '#60A5FA'}; border-radius: 999px; }}".encode())
+            css_load(prov, f".pring-x {{ border: 2.6px solid {p.get('color') or '#60A5FA'}; border-radius: 999px; background: transparent; }}".encode())
             dot.get_style_context().add_provider(prov, Gtk.STYLE_PROVIDER_PRIORITY_USER)
             row.append(dot)
             lab = Gtk.Label(label=p["name"], xalign=0); lab.add_css_class("smartlab"); lab.set_hexpand(True)
             lab.set_ellipsize(Pango.EllipsizeMode.END)
             row.append(lab)
-            ring = Ring()
-            ring.set_fraction((nd / (n + nd)) if (n + nd) else 0)
-            ring.set_valign(Gtk.Align.CENTER)
-            ring.set_tooltip_text(f"Đã xong {nd}/{n + nd} việc của dự án này")
-            row.append(ring)
             row.append(Gtk.Label(label=str(n), css_classes=["smartnum"]))
             menu = Gtk.MenuButton(label="⋯"); menu.add_css_class("projmenu"); menu.add_css_class("mini")
             menu.set_valign(Gtk.Align.CENTER)
@@ -3771,47 +4025,78 @@ class MainWindow(Adw.ApplicationWindow):
         self.refresh()
 
     def _build_sidebar(self):
-        # KHUNG CHUẨN v1.5.0 (nghiên cứu 12 app lớn, Sinh duyệt 2026-11-16):
-        # sidebar CHỈ để ĐIỀU HƯỚNG, thứ tự cố định như mọi app lớn:
-        # Thêm việc + Tìm kiếm -> mục thông minh -> ĐÃ GHIM -> DỰ ÁN ->
-        # (đáy) Đã xong / Thùng rác / quản lý / đồng bộ. Cột KHÔNG nằm trong
-        # sidebar nữa; số liệu thuộc trang Thống kê, không nhét vào sidebar.
+        # KHUNG PLANIFY (Sinh duyệt mockup 2026-12-16, thay khung chuẩn
+        # v1.5.0): sidebar tối giản chữ — hàng icon (Tìm / Menu), 4 ô màu
+        # thông minh, ô tìm gọn, DỰ ÁN vòng màu, đáy là hàng icon.
+        # Lịch/Sơ đồ/Thống kê + công cụ nằm trong nút menu ☰.
         sb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        sb.add_css_class("sidebar"); sb.set_size_request(238, -1)
-        sb.set_margin_top(14); sb.set_margin_bottom(14); sb.set_margin_start(12); sb.set_margin_end(12)
-        brand = Gtk.Label(label="✦ Shini Tasks", xalign=0); brand.add_css_class("brand")
-        sb.append(brand)
-        now = datetime.now()
-        VN = ["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"]
-        sub = Gtk.Label(label=f"{VN[now.weekday()]}, {now.day}/{now.month}/{now.year}", xalign=0)
-        sub.add_css_class("brandsub"); sb.append(sub)
-        addb = Gtk.Button(label="＋  Thêm việc"); addb.add_css_class("sb2add")
-        _al = addb.get_child()
-        if _al: _al.set_xalign(0)
-        addb.set_margin_top(10)
-        addb.set_tooltip_text("Tạo việc mới và mở panel chi tiết để điền (Ctrl+N)")
-        addb.connect("clicked", lambda *_: self.new_task())
-        sb.append(addb)
-        srow = Gtk.Box(spacing=6)
-        self.search = Gtk.SearchEntry(placeholder_text="Tìm… Enter = tìm mọi nơi")
-        self.search.add_css_class("sb2search")
-        self.search.set_hexpand(True)
-        self.search.set_tooltip_text("Gõ để lọc bảng · Enter để TÌM MỌI NƠI (mọi dự án, việc đã xong, cả trong bình luận)")
-        self.search.connect("search-changed", self._on_search)
-        self.search.connect("activate", self._on_search_enter)
-        srow.append(self.search)
-        sbtn = Gtk.Button(label="🔍"); sbtn.add_css_class("flat")
+        sb.add_css_class("sidebar"); sb.set_size_request(300, -1)
+        sb.set_margin_top(16); sb.set_margin_bottom(14); sb.set_margin_start(16); sb.set_margin_end(16)
+        icons = Gtk.Box(spacing=4); icons.add_css_class("sbicons")
+        _sp = Gtk.Box(); _sp.set_hexpand(True); icons.append(_sp)
+        sbtn = Gtk.Button(label="🔍")
         sbtn.set_tooltip_text("Tìm MỌI NƠI: mọi dự án, việc đã xong, cả trong bình luận")
         sbtn.connect("clicked", lambda *_: SearchDialog(self, self.search.get_text().strip()).present())
-        srow.append(sbtn)
-        sb.append(srow)
-        self.smart_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        self.smart_box.set_margin_top(8)
-        sb.append(self.smart_box)
-        sb.append(Gtk.Label(label="ĐÃ GHIM", xalign=0, css_classes=["sb-h"]))
-        self.pin_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        sb.append(self.pin_box)
-        sb.append(Gtk.Label(label="DỰ ÁN", xalign=0, css_classes=["sb-h"]))
+        icons.append(sbtn)
+        mbtn = Gtk.MenuButton(label="☰")
+        mbtn.set_tooltip_text("Lịch · Sơ đồ · Thống kê · công cụ")
+        mpop = Gtk.Popover()
+        mbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        mbox.set_margin_top(6); mbox.set_margin_bottom(6); mbox.set_margin_start(6); mbox.set_margin_end(6)
+        for label, fn in [
+            ("📅  Lịch", lambda *_: self._set_view("calendar")),
+            ("🗺  Sơ đồ", lambda *_: self._set_view("mindmap")),
+            ("📊  Thống kê", lambda *_: self._set_view("stats")),
+            ("🏷  Quản lý nhãn", lambda *_: TagsDialog(self, self.refresh).present()),
+            ("✎  Tên mức ưu tiên", lambda *_: LabelsDialog(self, self.refresh).present()),
+            ("⇄  Đồng bộ · Sao lưu", lambda *_: SyncDialog(self, self.refresh).present()),
+            ("❓  Hướng dẫn sử dụng", lambda *_: WelcomeDialog(self).present()),
+            ("⚙  Cài đặt · Telegram & AI", lambda *_: SettingsDialog(self).present()),
+        ]:
+            b = Gtk.Button(label=label); b.add_css_class("flat"); b.add_css_class("dlgflat")
+            _bl = b.get_child()
+            if _bl: _bl.set_xalign(0)
+            b.connect("clicked", lambda *_ , f=fn: (mpop.popdown(), f()))
+            mbox.append(b)
+        mpop.set_child(mbox)
+        mbtn.set_popover(mpop)
+        icons.append(mbtn)
+        sb.append(icons)
+        # 4 ô thông minh 2x2 — số đếm + viền ô đang chọn cập nhật ở
+        # _render_sidebar_lists; bấm ô là lọc theo mục đó.
+        grid = Gtk.Grid(column_spacing=10, row_spacing=10)
+        grid.set_column_homogeneous(True)
+        grid.set_margin_top(10)
+        self.tiles = {}
+        for i, (key, icon, label, cls) in enumerate([
+                ("upcoming", "📥", "Sắp tới", "tile-blue"),
+                ("today", "⭐", "Hôm nay", "tile-green"),
+                ("overdue", "⚠️", "Quá hạn", "tile-purple"),
+                ("done", "🏷️", "Đã xong", "tile-amber")]):
+            b = Gtk.Button(); b.add_css_class("tile"); b.add_css_class(cls)
+            vb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=5)
+            top = Gtk.Box(spacing=6)
+            ic = Gtk.Label(label=icon, xalign=0); ic.add_css_class("tile-ic")
+            top.append(ic)
+            _s = Gtk.Box(); _s.set_hexpand(True); top.append(_s)
+            num = Gtk.Label(label="0"); num.add_css_class("tile-num")
+            top.append(num)
+            vb.append(top)
+            lab = Gtk.Label(label=label, xalign=0); lab.add_css_class("tile-lab")
+            vb.append(lab)
+            b.set_child(vb)
+            b.connect("clicked", lambda *_ , k=key: self._set_smart(k))
+            grid.attach(b, i % 2, i // 2, 1, 1)
+            self.tiles[key] = (b, num)
+        sb.append(grid)
+        self.search = Gtk.SearchEntry(placeholder_text="Tìm…")
+        self.search.add_css_class("sb2search")
+        self.search.set_margin_top(12)
+        self.search.set_tooltip_text("Gõ để lọc · Enter để TÌM MỌI NƠI (mọi dự án, việc đã xong, cả trong bình luận)")
+        self.search.connect("search-changed", self._on_search)
+        self.search.connect("activate", self._on_search_enter)
+        sb.append(self.search)
+        sb.append(Gtk.Label(label="Dự án", xalign=0, css_classes=["sb-h"]))
         self.proj_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         sb.append(self.proj_box)
         addp = Gtk.Button(label="＋ Thêm dự án"); addp.add_css_class("flat"); addp.add_css_class("renamebtn")
@@ -3819,79 +4104,34 @@ class MainWindow(Adw.ApplicationWindow):
         addp.set_tooltip_text("Dự án mới có sẵn 3 cột: Cần làm · Đang làm · Hoàn thành")
         addp.connect("clicked", lambda *_: ProjectDialog(self, None, self.refresh).present())
         sb.append(addp)
+        # ĐÃ GHIM chỉ hiện khi thật sự có việc ghim (tối giản chữ)
+        self.pin_lab = Gtk.Label(label="Đã ghim", xalign=0, css_classes=["sb-h"])
+        sb.append(self.pin_lab)
+        self.pin_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        sb.append(self.pin_box)
         self.cal_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-        self._section(sb, "month", "LỊCH THÁNG NÀY", self.cal_box, default=False)
+        self._section(sb, "month", "Lịch tháng này", self.cal_box, default=False)
         sp = Gtk.Box(); sp.set_vexpand(True); sb.append(sp)
-        foot = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        foot.add_css_class("sb2foot")
-        self.foot_done = Gtk.Button(); self.foot_done.add_css_class("sb2row")
-        fd_row = Gtk.Box(spacing=9)
-        fd_row.append(Gtk.Label(label="✓"))
-        fd_lab = Gtk.Label(label="Đã xong", xalign=0); fd_lab.set_hexpand(True)
-        fd_row.append(fd_lab)
-        self.foot_done_num = Gtk.Label(label="0", css_classes=["smartnum"])
-        fd_row.append(self.foot_done_num)
-        self.foot_done.set_child(fd_row)
-        self.foot_done.set_tooltip_text("Xem mọi việc đã hoàn thành")
-        self.foot_done.connect("clicked", lambda *_: self._set_smart("done"))
-        foot.append(self.foot_done)
-        for label, tip, fn in [
-            ("🗑  Thùng rác", "Việc đã xoá nằm ở đây 30 ngày — khôi phục được",
+        foot = Gtk.Box(spacing=4); foot.add_css_class("footicon")
+        for icon, tip, fn in [
+            ("⚡", "Bắt việc siêu nhanh (Alt+E từ mọi app)", lambda *_: spawn_capture()),
+            ("🗑", "Thùng rác — việc đã xoá nằm 30 ngày, khôi phục được",
              lambda *_: TrashDialog(self, self.refresh).present()),
-            ("🏷  Quản lý nhãn", "Đổi tên / gỡ nhãn cho mọi việc cùng lúc",
-             lambda *_: TagsDialog(self, self.refresh).present()),
-            ("✎  Tên mức ưu tiên", "Tự đặt tên 4 mức ưu tiên theo ý bạn",
-             lambda *_: LabelsDialog(self, self.refresh).present()),
-            ("⇄  Đồng bộ · Sao lưu", "Đồng bộ với máy kia qua Tailscale, xuất/nhập JSON, khôi phục sao lưu (engine cũng tự sao lưu mỗi ngày)",
-             lambda *_: SyncDialog(self, self.refresh).present()),
-            ("❓  Hướng dẫn sử dụng", "Bắt việc siêu nhanh, cú pháp gõ tắt, các màn hình, nhắc việc và an toàn dữ liệu",
-             lambda *_: WelcomeDialog(self).present()),
-            ("⚙  Cài đặt · Telegram & AI", "Nối Telegram để nhắc việc về điện thoại + API key Gemini cho nút ✨ AI điền form",
-             lambda *_: SettingsDialog(self).present()),
+            ("⚙️", "Cài đặt · Telegram & AI", lambda *_: SettingsDialog(self).present()),
         ]:
-            b = Gtk.Button(label=label); b.add_css_class("sb2row")
-            _bl = b.get_child()
-            if _bl: _bl.set_xalign(0)
-            b.set_tooltip_text(tip)
-            b.connect("clicked", fn)
+            b = Gtk.Button(label=icon); b.set_tooltip_text(tip); b.connect("clicked", fn)
             foot.append(b)
         sb.append(foot)
-        note = Gtk.Label(label=f"Shini Tasks v{VERSION} · Alt+E: bắt việc siêu nhanh", xalign=0)
-        note.add_css_class("sb-note"); note.set_margin_top(8)
-        sb.append(note)
         return sb
 
     def _render_sidebar_lists(self):
-        # Hàng THÔNG MINH + hàng chuyển VIEW (Lịch/Thống kê là view ở vùng giữa,
-        # không phải bộ lọc) — cùng một kiểu hàng cho gọn mắt như Todoist.
+        # Cập nhật số đếm + viền ô thông minh đang chọn (khung Planify).
         counts = {k: sum(1 for t in self.all_tasks if self._smart_ok(t, k)) for k, *_ in self.SMART_DEFS}
-        counts["all"] = sum(1 for t in self.all_tasks if t["status"] != "done")
         counts["done"] = sum(1 for t in self.all_tasks if t["status"] == "done")
-        for c in _kids(self.smart_box): self.smart_box.remove(c)
-        defs = [(k, icon, label) for k, icon, _c, label in self.SMART_DEFS if k != "done"]
-        defs += [("calendar", "📅", "Lịch"), ("stats", "📊", "Thống kê")]
-        for key, icon, label in defs:
-            b = Gtk.Button(); b.add_css_class("sb2row")
-            is_view = key in ("calendar", "stats")
-            active = (self.view_mode == key) if is_view else \
-                     (self.view_mode in ("board", "list") and self.smart == key)
-            if active: b.add_css_class("sb2row-on")
-            row = Gtk.Box(spacing=9)
-            row.append(Gtk.Label(label=icon))
-            lab = Gtk.Label(label=label, xalign=0); lab.add_css_class("smartlab"); lab.set_hexpand(True)
-            lab.set_ellipsize(Pango.EllipsizeMode.END)
-            row.append(lab)
-            if not is_view:
-                row.append(Gtk.Label(label=str(counts.get(key, 0)), css_classes=["smartnum"]))
-            b.set_child(row)
-            if is_view:
-                b.connect("clicked", lambda *_ , k=key: self._set_view(k))
-            else:
-                b.connect("clicked", lambda *_ , k=key: self._set_smart(k))
-            self.smart_box.append(b)
-        self.foot_done_num.set_text(str(counts["done"]))
-        (self.foot_done.add_css_class if self.smart == "done" and self.view_mode in ("board", "list")
-         else self.foot_done.remove_css_class)("sb2row-on")
+        for key, (btn, num) in getattr(self, "tiles", {}).items():
+            num.set_text(str(counts.get(key, 0)))
+            active = self.view_mode in ("board", "list") and self.smart == key
+            (btn.add_css_class if active else btn.remove_css_class)("tile-on")
         self._render_pins()
 
     def _render_pins(self):
@@ -3900,10 +4140,10 @@ class MainWindow(Adw.ApplicationWindow):
         for c in _kids(self.pin_box): self.pin_box.remove(c)
         pins = [t for t in self.all_tasks if t.get("pinned") and t["status"] != "done"]
         pins.sort(key=lambda t: -t["score"])
+        # Khung Planify: không có việc ghim thì giấu hẳn mục (cắt chữ thừa)
+        if hasattr(self, "pin_lab"): self.pin_lab.set_visible(bool(pins))
+        self.pin_box.set_visible(bool(pins))
         if not pins:
-            e = Gtk.Label(label="Chưa ghim việc nào — mở một việc, bấm 📌 để ghim lên đây.", xalign=0)
-            e.add_css_class("sb-note"); e.set_wrap(True)
-            self.pin_box.append(e)
             return
         for t in pins:
             b = Gtk.Button(); b.add_css_class("sb2row")
@@ -4244,10 +4484,25 @@ class MainWindow(Adw.ApplicationWindow):
 
         _p = next((p for p in self.projects if p["id"] == self.cur_project), None)
         self.crumb_lab.set_text(f"Dự án / {(_p or {}).get('name', '')}")
-        self.vh_title.set_text((_p or {}).get("name", ""))
-        self._vh_dot_style((_p or {}).get("color") or "#60A5FA")
-        self.quick.set_placeholder_text(
-            f"Thêm nhanh vào {(_p or {}).get('name', 'dự án')}… gõ tắt: mai 9h họp !gấp #nhãn 30p — rồi Enter")
+        # Tiêu đề đầu màn theo khung Planify: mục thông minh thì tên mục +
+        # ngày; xem theo dự án thì tên dự án + số việc đang mở.
+        _now = datetime.now()
+        _VN = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
+        _open_n = sum(1 for t in self.all_tasks if t["status"] != "done"
+                      and (t.get("project_id") or self.cur_project) == self.cur_project)
+        if self.view_mode in ("list", "board") and self.smart != "all":
+            self.vh_title.set_text(smart_names.get(self.smart, ""))
+            self.vh_sub.set_text(f"{_VN[_now.weekday()]} {_now.day}/{_now.month}")
+        elif self.view_mode in ("list", "board"):
+            self.vh_title.set_text((_p or {}).get("name", ""))
+            self.vh_sub.set_text(f"{_open_n} việc đang mở")
+        else:
+            self.vh_title.set_text({"calendar": "Lịch", "today": "Hôm nay",
+                                    "mindmap": "Sơ đồ", "stats": "Thống kê"}.get(self.view_mode, ""))
+            self.vh_sub.set_text((_p or {}).get("name", ""))
+        self.vh_dot.set_visible(False)
+        self._sync_viewswitch()
+        self.quick.set_placeholder_text("⚡ Thêm nhanh… mai 9h họp !gấp #nhãn 30p")
         self._render_projects()
         self._render_sidebar_lists()
         self._render_month()
@@ -4265,11 +4520,14 @@ class MainWindow(Adw.ApplicationWindow):
         self._switching = True
         try:
             self.view_mode = mode
+            if mode in ("list", "board"):
+                SETTINGS["layout"] = mode; save_settings(SETTINGS)
             for btn, m in ((self.btn_board, "board"), (self.btn_list, "list"), (self.btn_cal, "calendar"),
                            (self.btn_today, "today"),
                            (self.btn_map, "mindmap"), (self.btn_stats, "stats")):
                 btn.set_active(m == mode)
                 (btn.add_css_class if m == mode else btn.remove_css_class)("viewtab-on")
+            self._sync_viewswitch()
             self.stack.set_visible_child_name(mode)
             if mode == "list": self._render_list()
             if mode == "calendar": self._render_calendar()
@@ -4756,13 +5014,13 @@ class MainWindow(Adw.ApplicationWindow):
         else:
             self._col_style(col)
             dot.add_css_class(f"coldot-{col['id']}")
-            name = col["name"].upper()
+            name = col["name"]
         head.append(dot)
-        nm = Gtk.Label(label=name, xalign=0); nm.add_css_class("colname")
-        nm.set_ellipsize(Pango.EllipsizeMode.END); nm.set_hexpand(True)
+        nm = Gtk.Label(label=name, xalign=0, wrap=True); nm.add_css_class("colname")
+        nm.set_lines(2); nm.set_hexpand(True)
         head.append(nm)
+        # Số đếm mờ bên phải kiểu Planify (không còn viên màu đặc)
         cnt = Gtk.Label(label=str(len(tasks))); cnt.add_css_class("colcnt")
-        cnt.add_css_class("colcnt-done" if is_done else f"colcnt-{col['id']}")
         head.append(cnt)
         if not is_done:
             mb = Gtk.MenuButton(label="⋯"); mb.add_css_class("mini"); mb.add_css_class("flat"); mb.add_css_class("menubtn")
@@ -5019,13 +5277,70 @@ class MainWindow(Adw.ApplicationWindow):
             bits.append(f"👤 {GLib.markup_escape_text(t['assignee'])}")
         return "  ·  ".join(bits) if bits else None
 
+    def _chips(self, t):
+        """Các viên thông tin gọn kiểu Planify: hạn (đỏ/vàng), ưu tiên,
+        đang làm, và số phụ (bình luận/đính kèm/lặp/người làm/giờ thật).
+        Trả danh sách (chữ, class CSS)."""
+        out = []
+        d = t.get("due_date")
+        if d and t["status"] != "done":
+            try:
+                dd = date.fromisoformat(d)
+                txt = dd.strftime("%d/%m") + (f" {t['due_time']}" if t.get("due_time") else "")
+                if d < TODAY: out.append((txt, "dchip-due"))
+                elif d == TODAY: out.append((txt + " · Hôm nay", "dchip-today"))
+                elif dd <= today_() + timedelta(days=7): out.append((txt, "dchip-soon"))
+                else: out.append((txt, "dchip-mut"))
+            except Exception:
+                pass
+        lv = level_of(t)
+        if lv in ("L1", "L2"):
+            out.append((SETTINGS["labels"][lv], "dchip-urg" if lv == "L1" else "dchip-imp"))
+        if t["status"] == "doing":
+            out.append(("▶ Đang làm", "dchip-doing"))
+        if t.get("repeat_rule") not in (None, "none"):
+            out.append(("🔁 lặp", "dchip-mut"))
+        if t.get("comment_count"): out.append((f"💬 {t['comment_count']}", "dchip-mut"))
+        if t.get("attach_count"): out.append((f"📎 {t['attach_count']}", "dchip-mut"))
+        if t.get("timer_start"): out.append(("⏱ đang bấm giờ", "dchip-mut"))
+        elif t.get("actual_min"): out.append((f"⏱ {t['actual_min']}p", "dchip-mut"))
+        if t.get("assignee"): out.append((f"👤 {t['assignee']}", "dchip-mut"))
+        return out
+
+    def _chip_row(self, t, indent=30):
+        chips = self._chips(t)
+        if not chips: return None
+        row = Gtk.Box(spacing=7); row.add_css_class("chiprow")
+        row.set_margin_start(indent)
+        for txt, cls in chips:
+            lab = Gtk.Label(label=txt); lab.add_css_class("dchip"); lab.add_css_class(cls)
+            row.append(lab)
+        return row
+
+    def _sub_row(self, t, i, s, indent=30):
+        srow = Gtk.Box(spacing=9)
+        srow.set_margin_start(indent)
+        sc = Gtk.Button(label="✓" if s.get("done") else "")
+        sc.add_css_class("subchk")
+        if s.get("done"): sc.add_css_class("on")
+        sc.set_size_request(16, 16); sc.set_valign(Gtk.Align.START)
+        sc.set_tooltip_text("Tích xong / mở lại việc con này")
+        sc.connect("clicked", lambda *_ , tt=t, ii=i: self._sub_toggle(tt, ii))
+        srow.append(sc)
+        sl = Gtk.Label(xalign=0); sl.set_hexpand(True)
+        sl.add_css_class("subtask-done" if s.get("done") else "subtask")
+        sl.set_wrap(True); sl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        txt = GLib.markup_escape_text(s.get("t") or s.get("title") or "")
+        if s.get("done"): sl.set_markup(f"<s>{txt}</s>")
+        else: sl.set_text(s.get("t") or s.get("title") or "")
+        srow.append(sl)
+        return srow
+
     def _card(self, t):
-        # THẺ THEO KHUNG CHUẨN v1.5.0: cờ ưu tiên (chỉ khi khác mức thường) ->
-        # tiêu đề (tối đa 2 dòng) -> ĐÚNG MỘT dòng meta. Không nút bấm hiện
-        # sẵn, không danh sách việc con trên thẻ (việc con sống trong panel).
-        # Bấm vào thẻ = mở panel chi tiết bên phải; ô ✓ vẫn tích xong ngay;
-        # kéo-thả sang cột khác giữ nguyên như cũ.
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=5)
+        # THẺ KHUNG PLANIFY (2026-12-16): ô vuông việc lớn + tiêu đề đậm ->
+        # checklist việc con đầy đủ -> hàng viên gọn (hạn/ưu tiên/...).
+        # Bấm thẻ mở popup chi tiết; ô ✓ tích xong ngay; kéo-thả giữ nguyên.
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=7)
         card.add_css_class("card")
         if t["status"] == "done": card.add_css_class("done")
         if t["status"] == "doing": card.add_css_class("doing")
@@ -5037,60 +5352,30 @@ class MainWindow(Adw.ApplicationWindow):
                 return Gdk.ContentProvider.new_for_value(f"task:{tid}")
             src.connect("prepare", _prep)
             card.add_controller(src)
-        lv = level_of(t)
-        if lv != "L4" or t.get("pinned"):
-            top = Gtk.Box(spacing=6)
-            if lv != "L4":
-                flag = Gtk.Label(label="⚑ " + SETTINGS["labels"][lv])
-                flag.add_css_class("flagchip"); flag.add_css_class(lv)
-                flag.set_ellipsize(Pango.EllipsizeMode.END)
-                top.append(flag)
-            sp = Gtk.Box(); sp.set_hexpand(True); top.append(sp)
-            if t.get("pinned"): top.append(Gtk.Label(label="📌"))
-            card.append(top)
-        r2 = Gtk.Box(spacing=8)
+        r2 = Gtk.Box(spacing=10)
         chk = Gtk.Button(label="✓" if t["status"] == "done" else "")
         chk.add_css_class("chk")
         if t["status"] == "done": chk.add_css_class("on")
-        chk.set_size_request(16, 16); chk.set_valign(Gtk.Align.START)
+        chk.set_size_request(20, 20); chk.set_valign(Gtk.Align.START)
         chk.set_tooltip_text("Tích xong / mở lại việc này")
         chk.connect("clicked", lambda *_ , tt=t: self._toggle(tt))
         r2.append(chk)
         title = Gtk.Label(xalign=0, wrap=True)
         title.add_css_class("cardtitle"); title.set_hexpand(True)
-        title.set_ellipsize(Pango.EllipsizeMode.END); title.set_lines(2)
+        title.set_ellipsize(Pango.EllipsizeMode.END); title.set_lines(3)
         if t["status"] == "done": title.set_markup(f"<s>{GLib.markup_escape_text(t['title'])}</s>")
         else: title.set_text(t["title"])
         r2.append(title)
+        if t.get("pinned"): r2.append(Gtk.Label(label="📌"))
         card.append(r2)
-        subs = t.get("subtasks") or []
-        for i, s in enumerate(subs):
-            srow = Gtk.Box(spacing=6)
-            sc = Gtk.Button(label="✓" if s.get("done") else "")
-            sc.add_css_class("subchk")
-            if s.get("done"): sc.add_css_class("on")
-            sc.set_size_request(14, 14); sc.set_valign(Gtk.Align.START)
-            sc.set_tooltip_text("Tích xong / mở lại việc con này")
-            sc.connect("clicked", lambda *_ , tt=t, ii=i: self._sub_toggle(tt, ii))
-            srow.append(sc)
-            sl = Gtk.Label(xalign=0); sl.set_hexpand(True)
-            sl.add_css_class("subtask-done" if s.get("done") else "subtask")
-            sl.set_wrap(True); sl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
-            txt = GLib.markup_escape_text(s.get("t") or s.get("title") or "")
-            if s.get("done"): sl.set_markup(f"<s>{txt}</s>")
-            else: sl.set_text(s.get("t") or s.get("title") or "")
-            srow.append(sl)
-            card.append(srow)
-        meta = self._card_meta_markup(t, count_subs=False)
-        if meta:
-            m = Gtk.Label(xalign=0); m.add_css_class("cardmeta")
-            m.set_markup(meta)
-            m.set_ellipsize(Pango.EllipsizeMode.END)
-            card.append(m)
+        for i, s in enumerate(t.get("subtasks") or []):
+            card.append(self._sub_row(t, i, s))
+        chips = self._chip_row(t)
+        if chips: card.append(chips)
         g = Gtk.GestureClick()
         g.connect("released", lambda *_ , tt=t: self.open_task(tt))
         card.add_controller(g)
-        card.set_tooltip_text("Bấm để mở chi tiết bên phải")
+        card.set_tooltip_text("Bấm để mở chi tiết")
         return card
 
     # ---------- VIEW GANTT + SƠ ĐỒ (gói Coogo v1.6.0) ----------
@@ -5410,40 +5695,47 @@ class MainWindow(Adw.ApplicationWindow):
                 self.open_task(n["task"]); return
 
     # ---------- VIEW DANH SÁCH (v1.5.0 — tab thứ hai sau Bảng) ----------
-    def _list_row(self, t):
-        row = Gtk.Box(spacing=8); row.add_css_class("lrow")
+    def _list_row(self, t, col_name=""):
+        """Một dòng kiểu Planify: ô vuông + viên hạn/ưu tiên + tiêu đề +
+        tên cột mờ bên phải; việc con thụt lề ngay dưới, tick tại chỗ.
+        Trả DANH SÁCH widget (dòng chính + các dòng việc con)."""
+        row = Gtk.Box(spacing=13); row.add_css_class("lrow")
         if getattr(self, "selected_id", None) == t["id"]: row.add_css_class("sel")
         chk = Gtk.Button(label="✓" if t["status"] == "done" else "")
         chk.add_css_class("chk")
         if t["status"] == "done": chk.add_css_class("on")
-        chk.set_size_request(16, 16); chk.set_valign(Gtk.Align.CENTER)
+        chk.set_size_request(20, 20); chk.set_valign(Gtk.Align.CENTER)
+        chk.set_tooltip_text("Tích xong / mở lại việc này")
         chk.connect("clicked", lambda *_ , tt=t: self._toggle(tt))
         row.append(chk)
-        main = Gtk.Button(); main.add_css_class("flat"); main.set_hexpand(True)
-        inner = Gtk.Box(spacing=10)
-        lv = level_of(t)
-        if lv != "L4":
-            flag = Gtk.Label(label="⚑ " + SETTINGS["labels"][lv])
-            flag.add_css_class("flagchip"); flag.add_css_class(lv)
-            inner.append(flag)
+        for txt, cls in self._chips(t)[:2]:
+            lab = Gtk.Label(label=txt); lab.add_css_class("dchip"); lab.add_css_class(cls)
+            lab.set_valign(Gtk.Align.CENTER)
+            row.append(lab)
         title = Gtk.Label(xalign=0); title.add_css_class("cardtitle"); title.set_hexpand(True)
         title.set_ellipsize(Pango.EllipsizeMode.END)
         if t["status"] == "done": title.set_markup(f"<s>{GLib.markup_escape_text(t['title'])}</s>")
         else: title.set_text(t["title"])
-        inner.append(title)
-        meta = self._card_meta_markup(t)
-        if meta:
-            m = Gtk.Label(); m.set_markup(meta); m.add_css_class("cardmeta")
-            m.set_ellipsize(Pango.EllipsizeMode.END)
-            inner.append(m)
-        if t.get("pinned"): inner.append(Gtk.Label(label="📌"))
-        main.set_child(inner)
-        main.connect("clicked", lambda *_ , tt=t: self.open_task(tt))
-        row.append(main)
-        return row
+        row.append(title)
+        if t.get("pinned"): row.append(Gtk.Label(label="📌"))
+        if col_name:
+            cn = Gtk.Label(label=f"☰ {col_name}"); cn.add_css_class("lcolname")
+            cn.set_valign(Gtk.Align.CENTER)
+            row.append(cn)
+        g = Gtk.GestureClick()
+        g.connect("released", lambda *_ , tt=t: self.open_task(tt))
+        row.add_controller(g)
+        out = [row]
+        for i, s in enumerate(t.get("subtasks") or []):
+            sr = self._sub_row(t, i, s, indent=0)
+            sr.add_css_class("srow")
+            out.append(sr)
+        return out
 
     def _render_list(self):
-        """Danh sách phẳng theo cột của dự án đang chọn — cùng bộ lọc với bảng."""
+        """Dạng List kiểu Planify — cùng bộ lọc với bảng. Mục thông minh
+        (Hôm nay/Quá hạn/Sắp tới) gom Quá hạn + Việc đang mở; xem theo
+        dự án thì gom theo cột; Đã xong là một mục riêng."""
         box = self.list_box
         for c in _kids(box): box.remove(c)
         shown = [t for t in self.all_tasks if self._passes(t)
@@ -5451,40 +5743,42 @@ class MainWindow(Adw.ApplicationWindow):
         cols = [c for c in self.columns if c.get("project_id") == self.cur_project] or list(self.columns)
         if self.focus_col is not None:
             cols = [c for c in cols if c["id"] == self.focus_col]
-        first_id = cols[0]["id"] if cols else None
-        by = {c["id"]: [] for c in cols}
-        done_list = []
-        for t in shown:
-            if t["status"] == "done": done_list.append(t)
-            else: by[t.get("column_id") if t.get("column_id") in by else first_id].append(t)
-        any_row = False
-        for c in cols:
-            items = by[c["id"]]
+        col_name = {c["id"]: c["name"] for c in cols}
+        def sort_items(items):
             if self.sort_mode == 1:
                 items.sort(key=lambda t: (t.get("due_date") or "9999", -(t["score"])))
             else:
                 items.sort(key=lambda t: -(t["score"]))
-            hdr = Gtk.Box(spacing=8)
-            dot = Gtk.Box(); dot.set_size_request(9, 9); dot.set_valign(Gtk.Align.CENTER)
-            prov = Gtk.CssProvider()
-            css_load(prov, f".ldot {{ background: {c['color']}; border-radius: 999px; }}".encode())
-            dot.add_css_class("ldot")
-            dot.get_style_context().add_provider(prov, Gtk.STYLE_PROVIDER_PRIORITY_USER)
-            hdr.append(dot)
-            hl = Gtk.Label(label=f"{c['name'].upper()} · {len(items)}", xalign=0)
-            hl.add_css_class("lhead"); hdr.append(hl)
-            box.append(hdr)
-            if not items:
-                e = Gtk.Label(label="Chưa có việc nào", xalign=0); e.add_css_class("empty")
-                box.append(e)
+            return items
+        def section(name, items, show_col=True):
+            if not items: return False
+            hl = Gtk.Label(label=name, xalign=0); hl.add_css_class("lhead")
+            box.append(hl)
             for t in items:
-                box.append(self._list_row(t)); any_row = True
-        if done_list:
+                for w in self._list_row(t, col_name.get(t.get("column_id"), "") if show_col else ""):
+                    box.append(w)
+            return True
+        any_row = False
+        if self.smart == "done":
+            done_list = sorted(shown, key=lambda t: t.get("done_at") or "", reverse=True)
+            any_row = section("Đã xong", done_list)
+        elif self.smart in ("today", "overdue", "upcoming"):
+            over = sort_items([t for t in shown if is_overdue(t)])
+            rest = sort_items([t for t in shown if not is_overdue(t) and t["status"] != "done"])
+            any_row = section("Quá hạn", over) or any_row
+            any_row = section("Việc đang mở", rest) or any_row
+        else:
+            first_id = cols[0]["id"] if cols else None
+            by = {c["id"]: [] for c in cols}
+            done_list = []
+            for t in shown:
+                if t["status"] == "done": done_list.append(t)
+                else: by[t.get("column_id") if t.get("column_id") in by else first_id].append(t)
+            for c in cols:
+                any_row = section(c["name"], sort_items(by[c["id"]]), show_col=False) or any_row
             done_list.sort(key=lambda t: t.get("done_at") or "", reverse=True)
-            hl = Gtk.Label(label=f"ĐÃ XONG · {len(done_list)}", xalign=0)
-            hl.add_css_class("lhead"); box.append(hl)
-            for t in done_list: box.append(self._list_row(t))
-        if not any_row and not done_list:
+            any_row = section("Đã xong", done_list) or any_row
+        if not any_row:
             e = Gtk.Label(label="Không có việc nào khớp bộ lọc", xalign=0.5)
             e.add_css_class("empty"); box.append(e)
 

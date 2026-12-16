@@ -398,6 +398,17 @@ sống lại.
   Các thao tác dễ lỡ tay (đánh dấu xong, xoá, dời mai, chuyển cột)
   MUST kèm thông báo có nút Hoàn tác. Số phút nhắc mặc định và số phút
   hoãn nhắc MUST chỉnh được trong Cài đặt.
+- **FR-029**: Giao diện chính MUST theo khung tối giản kiểu Planify
+  (chủ dự án duyệt mockup 2026-12-16, thay khung chuẩn v1.5.0): thanh
+  bên gồm 4 ô thông minh màu (Sắp tới / Hôm nay / Quá hạn / Đã xong,
+  kèm số đếm) và danh sách dự án vòng màu; cắt chữ trang trí không cần
+  thiết. Người dùng MUST chọn được dạng hiển thị List (mỗi việc một
+  dòng, việc con thụt lề ngay dưới) hoặc Cột (kanban) bằng nút chuyển
+  dạng ở đầu màn hình, và lựa chọn MUST được nhớ cho lần mở sau. Việc
+  con MUST hiện đầy đủ và tick trực tiếp được ở CẢ hai dạng. Nút ＋ tròn
+  nổi góc dưới phải MUST tạo việc mới. Các màn Lịch / Sơ đồ / Thống kê
+  và công cụ (Thùng rác, Nhãn, Đồng bộ, Hướng dẫn, Cài đặt) MUST vẫn
+  tới được qua nút menu ở thanh bên.
 - **FR-025**: Mọi yêu cầu API (đọc và ghi) MUST kèm token hợp lệ (header
   X-Token; riêng feed ICS chấp nhận tham số ?token= vì app lịch không
   gửi được header). Token lấy từ biến môi trường hoặc file
