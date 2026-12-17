@@ -2521,9 +2521,10 @@ class SettingsDialog(Gtk.Window):
         box.append(rrow)
         box.append(Gtk.Label(label="TELEGRAM — NHẮC VIỆC VỀ ĐIỆN THOẠI", xalign=0, css_classes=["pane-h"]))
         box.append(Gtk.Label(label="Cách nối: mở Telegram → tìm @BotFather → /newbot để tạo bot, "
-                                   "copy token dán vào đây. Nhắn cho bot 1 tin bất kỳ, rồi mở "
-                                   "@userinfobot để lấy Chat ID của bạn. Nhắc việc, quá hạn và "
-                                   "bản tin sáng/tối sẽ về Telegram (kèm thông báo trên máy như cũ).",
+                                   "copy token dán vào đây rồi bấm Lưu. Sau đó mở bot của bạn, "
+                                   "bấm Start, gửi 1 tin bất kỳ, quay lại đây bấm “Tự lấy Chat ID” "
+                                   "— app tự tìm đúng ID của bạn (đừng dán ID của bot). Nhắc việc, "
+                                   "quá hạn và bản tin sáng/tối sẽ về Telegram.",
                              xalign=0, wrap=True, css_classes=["mut"]))
         self.tg_status = Gtk.Label(label="", xalign=0, css_classes=["mut"])
         box.append(self.tg_status)
@@ -2539,6 +2540,10 @@ class SettingsDialog(Gtk.Window):
         btest = Gtk.Button(label="Gửi thử"); btest.add_css_class("dlgbtn")
         btest.connect("clicked", self._test_tg)
         trow.append(btest)
+        bdet = Gtk.Button(label="🔎 Tự lấy Chat ID"); bdet.add_css_class("dlgbtn")
+        bdet.set_tooltip_text("Mở bot trong Telegram, bấm Start + gửi 1 tin, rồi bấm nút này")
+        bdet.connect("clicked", self._detect_tg)
+        trow.append(bdet)
         self.tg_result = Gtk.Label(label="", xalign=0, css_classes=["mut"])
         trow.append(self.tg_result)
         box.append(trow)
@@ -2649,13 +2654,31 @@ class SettingsDialog(Gtk.Window):
                     self.tg_result.set_text("Telegram không nhận token này (404) — token sai hoặc đã bị "
                                             "BotFather thu hồi. Mở @BotFather → /mybots → chọn bot → "
                                             "API Token, chép lại token mới dán vào đây.")
-                elif "400" in err:
-                    self.tg_result.set_text("Token đúng nhưng chat id sai, hoặc bạn chưa bấm Start với bot. "
-                                            "Mở bot trong Telegram bấm Start, rồi kiểm tra lại chat id.")
+                elif "can't send messages to the bot" in err:
+                    self.tg_result.set_text("Chat ID đang là ID của chính con bot, không phải của bạn. "
+                                            "Mở bot trong Telegram, bấm Start + gửi 1 tin, rồi bấm "
+                                            "“🔎 Tự lấy Chat ID” để app tự điền đúng.")
+                elif "403" in err or "400" in err:
+                    self.tg_result.set_text("Token đúng nhưng chưa gửi được: mở bot trong Telegram bấm Start, "
+                                            "gửi 1 tin bất kỳ, rồi bấm “🔎 Tự lấy Chat ID”.")
                 else:
                     self.tg_result.set_text(f"Gửi chưa được: {err}")
         except Exception as e:
             self.tg_result.set_text("Gửi chưa được — kiểm tra token/chat id")
+
+    def _detect_tg(self, *_):
+        self._save_tg()
+        try:
+            r = api("POST", "/api/telegram-detect")
+            if r.get("ok"):
+                self.e_tg_chat.set_text(r.get("chat_id") or "")
+                self.tg_result.set_text(f"Đã lấy Chat ID của {r.get('name') or 'bạn'} ✓ — bấm Gửi thử để kiểm tra")
+                self._load_tg()
+            else:
+                self.tg_result.set_text(str(r.get("error") or "Chưa lấy được Chat ID"))
+        except Exception:
+            self.tg_result.set_text("Chưa thấy tin nhắn nào — mở bot trong Telegram, bấm Start, "
+                                    "gửi 1 tin bất kỳ rồi bấm lại nút này")
 
     def _save_gem(self, *_):
         SETTINGS["gemini_key"] = self.e_gem.get_text().strip()

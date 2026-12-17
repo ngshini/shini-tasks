@@ -674,8 +674,48 @@ def telegram_send(text):
         with urllib.request.urlopen(req, timeout=8) as resp:
             out = json.loads(resp.read().decode())
         return bool(out.get("ok")), "" if out.get("ok") else str(out.get("description") or out)
+    except urllib.error.HTTPError as e:
+        # Telegram trả lý do cụ thể trong body JSON (token sai 404, chưa
+        # bấm Start / chặn bot 403, chat id sai 400) — đọc ra để app báo
+        # đúng bệnh thay vì chỉ hiện mã HTTP (Sinh kẹt 2026-12-17).
+        try:
+            out = json.loads(e.read().decode())
+            return False, f"{e.code}: {out.get('description') or e.reason}"
+        except Exception:
+            return False, str(e)
     except Exception as e:
         return False, str(e)
+
+
+def telegram_detect_chat():
+    """Tự tìm chat id của người dùng: đọc getUpdates, lấy cuộc trò chuyện
+    riêng gần nhất ai đó đã nhắn cho bot. Sinh từng dán nhầm ID CỦA BOT
+    làm chat id (lỗi 403 'bot can't send messages to the bot', 2026-12-17)
+    nên app tự lấy cho chắc. Trả (chat_id, tên) hoặc (None, lỗi)."""
+    token = _meta_get("tg_token") or ""
+    if not token:
+        return None, "chưa có token"
+    try:
+        req = urllib.request.Request(f"https://api.telegram.org/bot{token}/getUpdates")
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            out = json.loads(resp.read().decode())
+        best = None
+        for upd in out.get("result") or []:
+            msg = upd.get("message") or upd.get("edited_message") or {}
+            chat = msg.get("chat") or {}
+            if chat.get("type") == "private" and chat.get("id"):
+                best = (str(chat["id"]), chat.get("first_name") or "")
+        if best:
+            return best
+        return None, "chưa thấy tin nhắn nào — mở bot trong Telegram, bấm Start và gửi 1 tin bất kỳ rồi thử lại"
+    except urllib.error.HTTPError as e:
+        try:
+            out = json.loads(e.read().decode())
+            return None, f"{e.code}: {out.get('description') or e.reason}"
+        except Exception:
+            return None, str(e)
+    except Exception as e:
+        return None, str(e)
 
 
 _last_tg = {"text": None, "ts": 0.0}
@@ -1239,6 +1279,12 @@ class H(BaseHTTPRequestHandler):
                                "telegram_token_tail": tok[-4:] if tok else "",
                                "remind_default": _remind_default(),
                                "snooze_min": _snooze_min()})
+        if u.path == "/api/telegram-detect":
+            chat_id, info = telegram_detect_chat()
+            if chat_id:
+                _meta_set("tg_chat", chat_id)
+                return self._json({"ok": True, "chat_id": chat_id, "name": info})
+            return self._json({"ok": False, "error": info}, 400)
         if u.path == "/api/notify-test":
             ok, err = telegram_send("🔔 Shini Tasks — tin nhắn thử. Kênh Telegram đã nối xong, "
                                     "nhắc việc và bản tin sẽ về đây.")
