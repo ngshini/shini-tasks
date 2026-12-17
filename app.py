@@ -5894,10 +5894,25 @@ class MainWindow(Adw.ApplicationWindow):
         if pane is not None and getattr(pane, "task", None) and pane.task.get("id") == tid:
             nt = self._find_task(tid)
             if nt: pane.task = nt; pane._build()
+    def _smart_due(self):
+        """Hạn mặc định cho việc mới theo mục thông minh đang xem, để việc
+        vừa thêm HIỆN NGAY thay vì bị bộ lọc giấu (Sinh thêm 7 bản trùng
+        'Xem lại AZC' tối 2026-12-17 vì thêm xong không thấy đâu)."""
+        td = today_()
+        if self.smart == "upcoming":
+            return (td + timedelta(days=1)).isoformat()
+        if self.smart in ("today", "overdue"):
+            return td.isoformat()
+        return None
+
     def _col_add(self, col, entry):
         title = entry.get_text().strip()
         if not title: return
-        self._safe(api, "POST", "/api/tasks", {"title": title, "column_id": col["id"]})
+        entry.set_text("")
+        body = {"title": title, "column_id": col["id"]}
+        due = self._smart_due()
+        if due: body["due_date"] = due
+        self._safe(api, "POST", "/api/tasks", body)
         self.refresh()
     def _on_quick_changed(self, *_):
         # Xem trước cách app hiểu câu thêm nhanh (kiểu Todoist) — gọi /api/parse sau 350ms ngừng gõ

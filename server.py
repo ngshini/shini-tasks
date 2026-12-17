@@ -1016,6 +1016,8 @@ def _tg_handle_text(msg):
     if not text:
         return
     low = text.lower()
+    if low.startswith("/") and low not in ("/lich",):
+        return  # lệnh của Telegram (/start...) không phải việc
     if low in ("lịch", "lich", "/lich", "lịch hôm nay"):
         now = datetime.now()
         with db() as c:
