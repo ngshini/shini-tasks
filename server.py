@@ -902,6 +902,162 @@ def ai_plan_day(target, manual=False):
     notify(title, body)
     return body
 
+
+# ---------- Bot canh việc + xác nhận + dời lịch (Sinh chốt 2026-12-17) ----------
+# Việc có giờ: tới giờ kết thúc dự kiến mà chưa tick xong, bot nhắn
+# Telegram kèm nút bấm: Đã xong / Thêm 30 phút (đẩy các việc sau) /
+# Dời sang mai / Xếp lại lịch hôm nay. Nhắn chữ cho bot = ghi việc nhanh.
+def _tg_api(method, payload, timeout=10):
+    token = _meta_get("tg_token") or ""
+    if not token:
+        return None
+    try:
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{token}/{method}",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode())
+    except Exception as e:
+        print("telegram api error:", method, e, flush=True)
+        return None
+
+
+def telegram_ask_confirm(task):
+    chat = _meta_get("tg_chat") or ""
+    if not chat:
+        return
+    tid = task["id"]
+    text = (f"⏳ Việc «{task['title']}» dự kiến xong lúc "
+            f"{_min_to_hhmm(_hhmm_to_min(task['due_time']) + (task.get('estimate_min') or 45))} "
+            f"mà chưa thấy tick xong. Bạn làm xong chưa?")
+    _tg_api("sendMessage", {
+        "chat_id": chat, "text": text,
+        "reply_markup": {"inline_keyboard": [
+            [{"text": "✅ Đã xong", "callback_data": f"done:{tid}"},
+             {"text": "⏰ Thêm 30 phút", "callback_data": f"extend:{tid}"}],
+            [{"text": "📅 Dời sang mai", "callback_data": f"tomorrow:{tid}"},
+             {"text": "🔀 Xếp lại lịch hôm nay", "callback_data": f"replan:{tid}"}],
+        ]}})
+
+
+def _replan_rest_of_day():
+    """Xếp lại các việc còn lại hôm nay từ bây giờ: giữ thứ tự, tránh
+    chồng giờ, chừa nghỉ trưa nếu còn phía trước. Trả text lịch mới."""
+    now = datetime.now()
+    today = now.strftime("%Y-%m-%d")
+    with db() as c:
+        rows = [row_out(r, now) for r in c.execute(
+            "SELECT * FROM tasks WHERE status!='done' AND deleted_at IS NULL "
+            "AND due_date=? AND due_time IS NOT NULL", (today,)).fetchall()]
+    rows.sort(key=lambda x: x["due_time"])
+    cur = max(now.hour * 60 + now.minute, 7 * 60 + 30)
+    lines = []
+    with db() as c:
+        for t in rows:
+            dur = max(15, t.get("estimate_min") or 45)
+            start = max(cur, _hhmm_to_min(t["due_time"]) if _hhmm_to_min(t["due_time"]) > cur else cur)
+            if start < 13 * 60 + 30 and start + dur > 12 * 60:
+                start = 13 * 60 + 30
+            c.execute("UPDATE tasks SET due_time=?, notified=0, escalated=0 WHERE id=?",
+                      (_min_to_hhmm(start), t["id"]))
+            _meta_set(f"confirm_{t['id']}", "")
+            lines.append(f"{_min_to_hhmm(start)}–{_min_to_hhmm(start + dur)}  {t['title']}")
+            cur = start + dur + 10
+    return "\n".join(lines) if lines else "Hôm nay không còn việc nào có giờ."
+
+
+def _tg_handle_callback(cb):
+    data = cb.get("data") or ""
+    msg = cb.get("message") or {}
+    chat_id = str((msg.get("chat") or {}).get("id") or "")
+    if chat_id != (_meta_get("tg_chat") or ""):
+        return
+    act, _, tid_s = data.partition(":")
+    try:
+        tid = int(tid_s)
+    except Exception:
+        return
+    with db() as c:
+        r = c.execute("SELECT * FROM tasks WHERE id=?", (tid,)).fetchone()
+    title = r["title"] if r else f"việc #{tid}"
+    reply = ""
+    if act == "done":
+        _api_self("POST", f"/api/tasks/{tid}/done")
+        reply = f"✅ Đã ghi xong «{title}». Giỏi lắm Sinh!"
+    elif act == "extend" and r:
+        with db() as c:
+            c.execute("UPDATE tasks SET estimate_min=?, notified=0, escalated=0 WHERE id=?",
+                      ((r["estimate_min"] or 45) + 30, tid))
+        _meta_set(f"confirm_{tid}", "")
+        sched = _replan_rest_of_day()
+        reply = f"⏰ Đã thêm 30 phút cho «{title}», các việc sau đẩy theo:\n{sched}"
+    elif act == "tomorrow" and r:
+        nd = (date.fromisoformat(r["due_date"]) + timedelta(days=1)).isoformat()
+        with db() as c:
+            c.execute("UPDATE tasks SET due_date=?, notified=0, escalated=0 WHERE id=?", (nd, tid))
+        _meta_set(f"confirm_{tid}", "")
+        sched = _replan_rest_of_day()
+        reply = f"📅 Đã dời «{title}» sang mai. Lịch còn lại hôm nay:\n{sched}"
+    elif act == "replan":
+        _meta_set(f"confirm_{tid}", "")
+        sched = _replan_rest_of_day()
+        reply = f"🔀 Đã xếp lại lịch hôm nay từ bây giờ:\n{sched}"
+    _tg_api("answerCallbackQuery", {"callback_query_id": cb.get("id"), "text": "Đã xử lý ✓"})
+    if reply and msg.get("message_id"):
+        _tg_api("editMessageText", {"chat_id": chat_id, "message_id": msg["message_id"], "text": reply})
+
+
+def _tg_handle_text(msg):
+    chat_id = str((msg.get("chat") or {}).get("id") or "")
+    if chat_id != (_meta_get("tg_chat") or ""):
+        return
+    text = (msg.get("text") or "").strip()
+    if not text:
+        return
+    low = text.lower()
+    if low in ("lịch", "lich", "/lich", "lịch hôm nay"):
+        now = datetime.now()
+        with db() as c:
+            rows = [row_out(r, now) for r in c.execute(
+                "SELECT * FROM tasks WHERE status!='done' AND deleted_at IS NULL AND due_date=?",
+                (now.strftime("%Y-%m-%d"),)).fetchall()]
+        rows.sort(key=lambda x: (x.get("due_time") or "99:99"))
+        body = "\n".join(
+            f"{x['due_time'] or '--:--'}  {x['title']}" for x in rows) or "Hôm nay không có việc đến hạn."
+        telegram_send(f"📋 Lịch hôm nay:\n{body}")
+        return
+    # Nhắn chữ bất kỳ = ghi việc nhanh (hiểu 'mai 9h họp!gấp' như ô Thêm nhanh)
+    p = parse_quick(text)
+    tid = insert_task(p, source="telegram")
+    when = ""
+    if p.get("due_date"):
+        when = f" — hạn {p['due_date'][8:10]}/{p['due_date'][5:7]}" + (f" {p['due_time']}" if p.get("due_time") else "")
+    telegram_send(f"📥 Đã ghi việc «{p['title']}»{when}. Tối nay trợ lý sẽ xếp giờ cho bạn.")
+
+
+def telegram_poll_loop():
+    """Nghe nút bấm + tin nhắn gửi cho bot (long-poll getUpdates)."""
+    while True:
+        try:
+            if not (_meta_get("tg_token") and _meta_get("tg_chat")):
+                time.sleep(20)
+                continue
+            offset = int(_meta_get("tg_offset") or 0)
+            out = _tg_api("getUpdates", {"offset": offset, "timeout": 25}, timeout=35)
+            if not out or not out.get("ok"):
+                time.sleep(5)
+                continue
+            for upd in out.get("result") or []:
+                _meta_set("tg_offset", str(upd["update_id"] + 1))
+                if upd.get("callback_query"):
+                    _tg_handle_callback(upd["callback_query"])
+                elif upd.get("message"):
+                    _tg_handle_text(upd["message"])
+        except Exception as e:
+            print("telegram poll error:", e, flush=True)
+            time.sleep(5)
+
 def reminder_loop():
     while True:
         try:
@@ -936,8 +1092,26 @@ def reminder_loop():
                                "critical" if r["important"] and r["urgent"] else "normal")
                         with db() as c:
                             c.execute("UPDATE tasks SET notified=1 WHERE id=?", (r["id"],))
-                # 2) leo thang: quá hạn quá 30 phút mà chưa xong -> nhắc mạnh 1 lần
-                if not r["escalated"] and now > due + timedelta(minutes=30):
+                # 2) bot canh việc (2026-12-17): hết giờ dự kiến chưa xong
+                # -> nhắn Telegram kèm nút xác nhận/dời lịch; hỏi lại sau
+                # 60 phút nếu chưa trả lời, tối đa 2 lần cho mỗi mốc giờ.
+                end = due + timedelta(minutes=r["estimate_min"] or 45)
+                if r["due_time"] and r["due_date"] == now.strftime("%Y-%m-%d") and now >= end:
+                    marker = f"{r['due_date']} {r['due_time']}"
+                    asked = _meta_get(f"confirm_{r['id']}") or ""
+                    last = _meta_get(f"confirm_at_{r['id']}") or ""
+                    stale = (not last) or (datetime.fromisoformat(last) < now - timedelta(minutes=60))
+                    count = int((_meta_get(f"confirm_n_{r['id']}") or "0")) if asked == marker else 0
+                    if count < 2 and stale:
+                        telegram_ask_confirm(r)
+                        _orig_notify_actions("⏳ Việc này xong chưa?",
+                                            f"{r['title']}\nDự kiến xong {_min_to_hhmm(_hhmm_to_min(r['due_time']) + (r['estimate_min'] or 45))} — bấm nút trên Telegram để xác nhận hoặc dời lịch.",
+                                            r["id"], "normal")
+                        _meta_set(f"confirm_{r['id']}", marker)
+                        _meta_set(f"confirm_at_{r['id']}", now.isoformat(timespec="seconds"))
+                        _meta_set(f"confirm_n_{r['id']}", str(count + 1))
+                # 3) leo thang: quá giờ kết thúc 30 phút mà chưa xong -> nhắc mạnh 1 lần
+                if not r["escalated"] and now > end + timedelta(minutes=30):
                     notify_task_actions("⚠️ QUÁ HẠN — việc này vẫn chưa xong",
                            f"{r['title']}\n{_fmt_when(due, now)} · mức {level_name(r)}",
                            r["id"], "critical")
@@ -1868,6 +2042,7 @@ def _win_hotkey_loop():
 if __name__ == "__main__":
     threading.Thread(target=reminder_loop, daemon=True).start()
     threading.Thread(target=inbox_loop, daemon=True).start()
+    threading.Thread(target=telegram_poll_loop, daemon=True).start()
     threading.Thread(target=backup_loop, daemon=True).start()
     if IS_WIN and FROZEN:
         threading.Thread(target=_win_hotkey_loop, daemon=True).start()
