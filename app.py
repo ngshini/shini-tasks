@@ -6,7 +6,7 @@
 - 2 CHẾ ĐỘ SÁNG / TỐI: nút ☀/🌙 trên thanh tiêu đề, nhớ lựa chọn.
 Engine dùng chung server.py (cổng 8790): nhắc hạn, bản tin sáng, thêm nhanh mọi nơi.
 """
-import calendar, faulthandler, json, os, signal, subprocess, sys, threading, urllib.error, urllib.parse, urllib.request
+import calendar, faulthandler, json, os, re, signal, subprocess, sys, threading, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta
 
 # Windows (bản đóng exe — hướng A, 2026-11-14): ép renderer cairo cho giống
@@ -2625,6 +2625,10 @@ class SettingsDialog(Gtk.Window):
     def _save_tg(self, *_):
         body = {"telegram_chat": self.e_tg_chat.get_text().strip()}
         tok = self.e_tg_token.get_text().strip()
+        if tok and not re.fullmatch(r"\d{6,}:[A-Za-z0-9_-]{30,}", tok):
+            self.tg_result.set_text("Token trông không đúng dạng bot Telegram "
+                                    "(phải dạng 123456789:AAE… lấy từ @BotFather) — kiểm tra lại đã chép đủ chưa")
+            return
         if tok: body["telegram_token"] = tok
         try:
             api("POST", "/api/notify-config", body)
@@ -2637,7 +2641,19 @@ class SettingsDialog(Gtk.Window):
         self._save_tg()
         try:
             r = api("POST", "/api/notify-test")
-            self.tg_result.set_text("Đã gửi tin thử ✓ — xem Telegram" if r.get("ok") else "Gửi chưa được")
+            if r.get("ok"):
+                self.tg_result.set_text("Đã gửi tin thử ✓ — xem Telegram")
+            else:
+                err = str(r.get("error") or "")
+                if "404" in err:
+                    self.tg_result.set_text("Telegram không nhận token này (404) — token sai hoặc đã bị "
+                                            "BotFather thu hồi. Mở @BotFather → /mybots → chọn bot → "
+                                            "API Token, chép lại token mới dán vào đây.")
+                elif "400" in err:
+                    self.tg_result.set_text("Token đúng nhưng chat id sai, hoặc bạn chưa bấm Start với bot. "
+                                            "Mở bot trong Telegram bấm Start, rồi kiểm tra lại chat id.")
+                else:
+                    self.tg_result.set_text(f"Gửi chưa được: {err}")
         except Exception as e:
             self.tg_result.set_text("Gửi chưa được — kiểm tra token/chat id")
 
@@ -3927,9 +3943,9 @@ class MainWindow(Adw.ApplicationWindow):
         if key == "today": return bool(d) and d <= TODAY
         if key == "overdue": return is_overdue(t)
         if key == "upcoming":
-            if not d: return False
-            dd = date.fromisoformat(d)
-            return today_() <= dd <= today_() + timedelta(days=7)
+            # Ô Sắp tới = MỌI việc đang mở (Sinh chốt 2026-12-17, đúng kiểu
+            # mockup Planify — trước đây chỉ đếm việc có hạn trong 7 ngày)
+            return True
         return True
 
     def _set_project(self, pid):
@@ -4127,7 +4143,9 @@ class MainWindow(Adw.ApplicationWindow):
     def _render_sidebar_lists(self):
         # Cập nhật số đếm + viền ô thông minh đang chọn (khung Planify).
         counts = {k: sum(1 for t in self.all_tasks if self._smart_ok(t, k)) for k, *_ in self.SMART_DEFS}
-        counts["done"] = sum(1 for t in self.all_tasks if t["status"] == "done")
+        # Đã xong tính cả việc đã archive >15 ngày (Sinh chốt 2026-12-17)
+        counts["done"] = (sum(1 for t in self.all_tasks if t["status"] == "done")
+                          + len(getattr(self, "done_archive", [])))
         for key, (btn, num) in getattr(self, "tiles", {}).items():
             num.set_text(str(counts.get(key, 0)))
             active = self.view_mode in ("board", "list") and self.smart == key
