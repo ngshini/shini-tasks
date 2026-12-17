@@ -409,6 +409,13 @@ sống lại.
   nổi góc dưới phải MUST tạo việc mới. Các màn Lịch / Sơ đồ / Thống kê
   và công cụ (Thùng rác, Nhãn, Đồng bộ, Hướng dẫn, Cài đặt) MUST vẫn
   tới được qua nút menu ở thanh bên.
+- **FR-030**: Trợ lý xếp lịch (chủ dự án chốt 2026-12-17): 20:30 mỗi
+  tối engine MUST đọc việc ngày mai + việc quá hạn chưa xong, tự xếp
+  giờ (AI Gemini bằng key của người dùng khi có, thuật toán tham lam
+  khi không), ghi giờ vào từng việc và gửi lịch trình qua thông báo
+  máy + Telegram. Việc đã có giờ cố định MUST giữ nguyên giờ. Người
+  dùng MUST bấm xếp lại thủ công được bất cứ lúc nào. Chỉ gửi tên
+  việc/ưu tiên/ước lượng cho AI, không gửi ghi chú.
 - **FR-025**: Mọi yêu cầu API (đọc và ghi) MUST kèm token hợp lệ (header
   X-Token; riêng feed ICS chấp nhận tham số ?token= vì app lịch không
   gửi được header). Token lấy từ biến môi trường hoặc file

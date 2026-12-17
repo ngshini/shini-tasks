@@ -622,17 +622,14 @@ def evening_preview(now):
                                (now.strftime("%Y-%m-%d"),)).fetchone()[0]
         done_today = c.execute("SELECT COUNT(*) FROM tasks WHERE status='done' AND done_at LIKE ?",
                                 (now.strftime("%Y-%m-%d") + "%",)).fetchone()[0]
-        if rows or leftovers:
-            parts = []
-            if done_today: parts.append(f"✅ Hôm nay đã xong {done_today} việc.")
-            if rows:
-                parts.append("Ngày mai:\n" + "\n".join(
-                    f"• {(x['due_time'] + ' · ') if x.get('due_time') else ''}{x['title']}" for x in rows[:4]))
-                wmin = sum(x.get("estimate_min") or 60 for x in rows)
-                parts.append(f"🕐 Khối lượng ngày mai: ~{wmin // 60} giờ {wmin % 60} phút.")
-            if leftovers: parts.append(f"📌 Còn {leftovers} việc hôm nay chưa xong — dời sang mai trong app nếu cần.")
-            notify(f"🌙 Tối nay nhìn trước — mai có {len(rows)} việc", "\n".join(parts))
+        need_plan = bool(rows or leftovers)
         c.execute("INSERT INTO meta(k,v) VALUES(?, '1')", (key,))
+    # Trợ lý xếp lịch (2026-12-17) chạy NGOÀI transaction đọc ở trên:
+    # nó ghi giờ vào việc + gửi thông báo, giữ khoá đọc sẽ chặn ghi.
+    if need_plan:
+        if done_today:
+            notify("🌙 Tổng kết hôm nay", f"✅ Hôm nay đã xong {done_today} việc.")
+        ai_plan_day(tomorrow)
     return True
 
 def _remind_default():
@@ -750,6 +747,160 @@ def notify_task_actions(title, body, task_id, urgency="normal"):
     _orig_notify_actions(title, body, task_id, urgency)
     _tg_mirror(title, body)
 
+
+
+# ---------- Trợ lý xếp lịch (Sinh chốt 2026-12-17) ----------
+# Tối 20:30 engine đọc việc ngày mai + việc quá hạn, tự xếp giờ (AI
+# Gemini bằng key của người dùng; không có key thì thuật toán tham lam),
+# ghi giờ vào việc và gửi lịch trình qua thông báo máy + Telegram.
+# Chỉ gửi tên việc/ưu tiên/ước lượng cho AI — không gửi ghi chú.
+GEMINI_MODEL = "gemini-3.5-flash-lite"   # free tier 500 lượt/ngày (12/2026)
+
+
+def _gemini_text(prompt):
+    """Gọi Gemini bằng key người dùng lưu trong meta. Trả text hoặc None."""
+    key = _meta_get("gemini_key") or ""
+    if not key:
+        return None
+    try:
+        data = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json"},
+        }).encode()
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+            data=data, headers={"Content-Type": "application/json", "x-goog-api-key": key},
+            method="POST")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            out = json.loads(resp.read().decode())
+        return out["candidates"][0]["content"]["parts"][0]["text"]
+    except Exception as e:
+        print("gemini error:", e, flush=True)
+        return None
+
+
+def _hhmm_to_min(s):
+    try:
+        h, m = str(s).split(":")
+        return int(h) * 60 + int(m)
+    except Exception:
+        return None
+
+
+def _min_to_hhmm(v):
+    return f"{v // 60:02d}:{v % 60:02d}"
+
+
+def _greedy_plan(movable, fixed):
+    """Xếp giờ tham lam 07:30-21:30, nghỉ trưa 12:00-13:30, nghỉ 10 phút
+    giữa các việc, tránh khung giờ cố định. Trả {id: (start_min, minutes)}."""
+    busy = sorted((_hhmm_to_min(t["due_time"]), _hhmm_to_min(t["due_time"]) + (t.get("estimate_min") or 60))
+                  for t in fixed)
+    busy.append((12 * 60, 13 * 60 + 30))          # nghỉ trưa
+    busy.sort()
+    plan = {}
+    cur = 7 * 60 + 30
+    for t in sorted(movable, key=lambda x: -x["score"]):
+        dur = max(15, min(240, t.get("estimate_min") or 45))
+        while True:
+            end = cur + dur
+            hit = next((b for b in busy if cur < b[1] and end > b[0]), None)
+            if not hit:
+                break
+            cur = hit[1] + 10
+        if cur + dur > 21 * 60 + 30:
+            continue                                # hết ngày — để hôm sau
+        plan[t["id"]] = (cur, dur)
+        busy.append((cur, cur + dur)); busy.sort()
+        cur = cur + dur + 10
+    return plan
+
+
+def _ai_plan(movable, fixed, target):
+    """Nhờ Gemini xếp giờ. Trả ({id: (start_min, minutes)}, nhận xét) hoặc (None, '')."""
+    if not movable:
+        return {}, ""
+    def brief(t):
+        return {"id": t["id"], "title": t["title"], "priority": level_name(t),
+                "estimate_min": t.get("estimate_min") or 45,
+                "overdue": t["due_date"] < target, "doing": t["status"] == "doing"}
+    prompt = (
+        "Bạn là trợ lý xếp lịch cho một sinh viên IT Việt Nam. Xếp giờ cho các việc ngày mai.\n"
+        f"Việc đã cố định giờ (không đổi): {json.dumps([{'title': t['title'], 'start': t['due_time'], 'estimate_min': t.get('estimate_min') or 60} for t in fixed], ensure_ascii=False)}\n"
+        f"Việc cần xếp: {json.dumps([brief(t) for t in movable], ensure_ascii=False)}\n"
+        "Quy tắc: khung làm việc 07:30-21:30; nghỉ trưa 12:00-13:30 không xếp việc; "
+        "nghỉ 10-15 phút giữa các việc; việc quá hạn và ưu tiên cao xếp sớm; việc nặng trí óc "
+        "(học, viết, code) xếp buổi sáng; việc nhẹ (xem, tìm hiểu, nhắn tin) xếp chiều/tối; "
+        "không chồng giờ với việc cố định; mỗi việc đúng estimate_min phút (làm tròn 15 phút).\n"
+        'Trả JSON đúng dạng: {"plan": [{"id": 1, "start": "08:00", "minutes": 60}], '
+        '"note": "một câu nhận xét ngắn tiếng Việt về lịch ngày mai"}'
+    )
+    text = _gemini_text(prompt)
+    if not text:
+        return None, ""
+    try:
+        out = json.loads(text)
+        valid = {t["id"] for t in movable}
+        plan = {}
+        for item in out.get("plan") or []:
+            tid, start = item.get("id"), _hhmm_to_min(item.get("start"))
+            mins = item.get("minutes")
+            if tid in valid and start is not None and 7 * 60 <= start <= 21 * 60 + 30:
+                plan[tid] = (start, max(15, min(300, int(mins or 45))))
+        if not plan:
+            return None, ""
+        return plan, str(out.get("note") or "")
+    except Exception as e:
+        print("ai plan parse error:", e, flush=True)
+        return None, ""
+
+
+def ai_plan_day(target, manual=False):
+    """Xếp lịch cho ngày target (YYYY-MM-DD): việc đến hạn ngày đó + việc
+    quá hạn chưa xong. Ghi giờ vào việc, gửi lịch trình. Trả text lịch."""
+    now = datetime.now()
+    with db() as c:
+        rows = [row_out(r, now) for r in c.execute(
+            "SELECT * FROM tasks WHERE status!='done' AND deleted_at IS NULL "
+            "AND due_date IS NOT NULL AND due_date<=?", (target,)).fetchall()]
+    fixed = [t for t in rows if t["due_date"] == target and t.get("due_time")]
+    movable = [t for t in rows if t not in fixed]
+    if not rows:
+        text = "Ngày mai không có việc nào đến hạn — nghỉ ngơi thôi 🎉"
+        if manual:
+            notify("🤖 Trợ lý xếp lịch", text)
+        return text
+    plan, note = _ai_plan(movable, fixed, target)
+    used_ai = plan is not None
+    if plan is None:
+        plan = _greedy_plan(movable, fixed)
+    by_id = {t["id"]: t for t in rows}
+    with db() as c:
+        for tid, (start, mins) in plan.items():
+            c.execute("UPDATE tasks SET due_date=?, due_time=?, estimate_min=?, "
+                      "notified=0, escalated=0 WHERE id=?",
+                      (target, _min_to_hhmm(start), mins, tid))
+    entries = []
+    for t in fixed:
+        s = _hhmm_to_min(t["due_time"]); d = t.get("estimate_min") or 60
+        entries.append((s, s + d, t["title"], True))
+    for tid, (start, mins) in plan.items():
+        entries.append((start, start + mins, by_id[tid]["title"], False))
+    entries.sort()
+    d = datetime.fromisoformat(target)
+    VN = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
+    lines = [f"{_min_to_hhmm(s)}–{_min_to_hhmm(e)}  {title}" + (" (giờ cố định)" if fx else "")
+             for s, e, title, fx in entries]
+    unscheduled = [t for t in movable if t["id"] not in plan]
+    body = "\n".join(lines)
+    if unscheduled:
+        body += "\n📥 Chưa xếp vừa hôm nay: " + ", ".join(t["title"] for t in unscheduled)
+    if note:
+        body += f"\n💡 {note}"
+    title = (f"🤖 Lịch {'mai' if not manual else ''} {VN[d.weekday()]} {d.day}/{d.month} "
+             f"— {len(entries)} việc" + (" (AI xếp)" if used_ai else " (app tự xếp)"))
+    notify(title, body)
+    return body
 
 def reminder_loop():
     while True:
@@ -1266,6 +1417,7 @@ class H(BaseHTTPRequestHandler):
         if u.path == "/api/notify-config":
             d = self._body()
             if "telegram_token" in d: _meta_set("tg_token", (d.get("telegram_token") or "").strip())
+            if "gemini_key" in d: _meta_set("gemini_key", (d.get("gemini_key") or "").strip())
             if "telegram_chat" in d: _meta_set("tg_chat", (d.get("telegram_chat") or "").strip())
             if "remind_default" in d:
                 try: _meta_set("cfg_remind_default", str(max(0, min(1440, int(d.get("remind_default"))))))
@@ -1279,6 +1431,10 @@ class H(BaseHTTPRequestHandler):
                                "telegram_token_tail": tok[-4:] if tok else "",
                                "remind_default": _remind_default(),
                                "snooze_min": _snooze_min()})
+        if u.path == "/api/ai-plan":
+            d = self._body()
+            target = d.get("date") or (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
+            return self._json({"ok": True, "text": ai_plan_day(target, manual=True)})
         if u.path == "/api/telegram-detect":
             chat_id, info = telegram_detect_chat()
             if chat_id:

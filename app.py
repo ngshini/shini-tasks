@@ -2683,7 +2683,11 @@ class SettingsDialog(Gtk.Window):
     def _save_gem(self, *_):
         SETTINGS["gemini_key"] = self.e_gem.get_text().strip()
         save_settings(SETTINGS)
-        self.gem_result.set_text("Đã lưu key ✓")
+        try:
+            api("POST", "/api/notify-config", {"gemini_key": SETTINGS["gemini_key"]})
+            self.gem_result.set_text("Đã lưu key ✓ (trợ lý xếp lịch dùng key này)")
+        except Exception:
+            self.gem_result.set_text("Đã lưu trong app, chưa đồng bộ được xuống engine")
 
 
 class ColumnDialog(Gtk.Window):
@@ -3943,6 +3947,18 @@ class MainWindow(Adw.ApplicationWindow):
         (self.vs_col.add_css_class if self.view_mode == "board"
          else self.vs_col.remove_css_class)("vsbtn-on")
 
+    def _ai_plan_now(self):
+        """Trợ lý xếp lịch ngày mai ngay (engine làm, gửi Telegram + ghi giờ)."""
+        def work():
+            try:
+                r = api("POST", "/api/ai-plan", {})
+                msg = "🤖 Đã xếp lịch ngày mai — xem Telegram" if r.get("ok") else "Xếp lịch chưa được"
+            except Exception:
+                msg = "Xếp lịch chưa được — engine chưa chạy?"
+            GLib.idle_add(lambda: (self._toast(msg), self.refresh(), False)[2])
+        self._toast("🤖 Đang xếp lịch ngày mai…")
+        threading.Thread(target=work, daemon=True).start()
+
     def _set_smart(self, key):
         self.smart = key
         SETTINGS["smart"] = key; save_settings(SETTINGS)
@@ -4083,6 +4099,7 @@ class MainWindow(Adw.ApplicationWindow):
         mbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         mbox.set_margin_top(6); mbox.set_margin_bottom(6); mbox.set_margin_start(6); mbox.set_margin_end(6)
         for label, fn in [
+            ("🤖  AI xếp lịch ngày mai", lambda *_: self._ai_plan_now()),
             ("📅  Lịch", lambda *_: self._set_view("calendar")),
             ("🗺  Sơ đồ", lambda *_: self._set_view("mindmap")),
             ("📊  Thống kê", lambda *_: self._set_view("stats")),
@@ -4764,7 +4781,7 @@ class MainWindow(Adw.ApplicationWindow):
                        "generationConfig": {"temperature": 0.4}}
             req = urllib.request.Request(
                 "https://generativelanguage.googleapis.com/v1beta/models/"
-                f"gemini-2.0-flash:generateContent?key={key}",
+                f"gemini-3.5-flash-lite:generateContent?key={key}",
                 data=json.dumps(payload).encode(),
                 headers={"Content-Type": "application/json"}, method="POST")
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -5947,7 +5964,7 @@ class MainWindow(Adw.ApplicationWindow):
         try:
             req = urllib.request.Request(
                 "https://generativelanguage.googleapis.com/v1beta/models/"
-                f"gemini-2.0-flash:generateContent?key={key}",
+                f"gemini-3.5-flash-lite:generateContent?key={key}",
                 data=json.dumps(payload).encode(),
                 headers={"Content-Type": "application/json"}, method="POST")
             with urllib.request.urlopen(req, timeout=25) as r:
